@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Zikos · LookSeeGo Street Band</title>
+<meta name="description" content="Les dix musiciens de LookSeeGo, street band du Valais : saxophones, trompettes, trombones, percussions et sousaphone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---------- Page Les Zikos ---------- */
+.zikos-hero { padding: clamp(48px, 8vw, 96px) 0 clamp(32px, 5vw, 56px); }
+.zikos-hero h1 { font-size: clamp(3rem, 10vw, 8rem); }
+.jump { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a {
+  text-decoration: none; font-weight: 600; font-size: 1rem;
+  padding: 8px 14px; border: 2px solid var(--noir); color: var(--noir);
+  transition: background-color .2s, color .2s;
+}
+.jump a:hover { background: var(--noir); color: var(--jaune); }
+
+.register { padding-top: clamp(56px, 9vw, 104px); }
+.register-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px;
+  border-bottom: 3px solid var(--noir); padding-bottom: 14px;
+}
+.register-head p { font-weight: 600; color: var(--gris); }
+
+.zik {
+  display: grid; grid-template-columns: 1fr; gap: 28px;
+  padding: clamp(40px, 6vw, 64px) 0;
+  border-bottom: 1px solid var(--gris-clair);
+}
+.zik:last-child { border-bottom: 0; }
+@media (min-width: 820px) {
+  .zik { grid-template-columns: minmax(260px, 4fr) 7fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
+  .zik.flip { grid-template-columns: 7fr minmax(260px, 4fr); }
+  .zik.flip > figure { order: 2; justify-self: end; }
+}
+.zik figure { position: relative; width: min(420px, calc(100% - 16px)); }
+.zik figure img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--gris-clair); }
+.zik figure::after {
+  /* cadre jaune décalé, rappel des bandes jaunes du sol du shooting */
+  content: ""; position: absolute; inset: 14px -14px -14px 14px; border: 3px solid var(--jaune); z-index: -1;
+}
+.zik-name { font-size: clamp(2.25rem, 5vw, 3.5rem); text-transform: uppercase; line-height: 1; padding-top: 8px; }
+.zik-role {
+  display: inline-block; margin-top: 12px; background: var(--noir); color: var(--jaune);
+  font-weight: 600; font-size: .9375rem; padding: 4px 10px;
+}
+.zik-bio { margin-top: 22px; max-width: 62ch; }
+.zik-bio p + p { margin-top: 1em; }
+.zik-bio strong { font-weight: 700; color: var(--noir); background: linear-gradient(transparent 60%, var(--jaune) 60%, var(--jaune) 92%, transparent 92%); }
+.zik-bio a { color: var(--noir); font-weight: 600; text-decoration-color: var(--jaune); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.zik-bio a:hover { background: var(--jaune); }
+.zik-bio .aside { font-style: italic; color: var(--gris); }
+
+@media (prefers-reduced-motion: reduce) { .jump a { transition: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://www.lookseego.com/" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="https://www.lookseego.com/">Accueil</a></li>
+        <li><a href="https://www.lookseego.com/lookseequoi/">LookSeeQuoi?</a></li>
+        <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+        <li><a href="./" aria-current="page">Les Zikos</a></li>
+        <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+        <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+        <li><a href="../../">Festivals</a></li>
+        <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="https://www.lookseego.com/">Accueil</a></li>
+          <li><a href="https://www.lookseego.com/lookseequoi/">LookSeeQuoi?</a></li>
+          <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+          <li><a href="./" aria-current="page">Les Zikos</a></li>
+          <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+          <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+          <li><a href="../../">Festivals</a></li>
+          <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main id="contenu" class="on-light">
+
+  <section class="zikos-hero">
+    <div class="wrap">
+      <h1><span class="marker">Les Zikos</span></h1>
+      <p class="lead">Dix musiciens, cinq registres et plus de 10 ans sur les routes ensemble. Voici qui se cache derrière les cuivres, les baguettes et le gros tuyau blanc.</p>
+      <nav class="jump" aria-label="Aller directement à un musicien">
+        <a href="#noemie">Noémie</a><a href="#nadia">Nadia</a>
+        <a href="#bertrand">Bertrand</a><a href="#jean-didier">Jean-Didier</a><a href="#yorick">Yorick</a>
+        <a href="#mathieu">Mathieu</a><a href="#victor">Victor</a>
+        <a href="#olivier">Olivier</a><a href="#joseph">Joseph</a><a href="#kilian">Kilian</a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ===================== SAXOPHONES ===================== -->
+  <section class="register" aria-labelledby="reg-sax">
+    <div class="wrap">
+      <div class="register-head">
+        <h2 id="reg-sax">Look See Sax's</h2>
+        <p>Saxophones ténor et baryton</p>
+      </div>
+
+      <article class="zik" id="noemie">
+        <figure><img src="../assets/zikos/noemie.jpg" alt="Noémie avec son saxophone ténor" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Noémie</h3>
+          <span class="zik-role">Saxophone ténor</span>
+          <div class="zik-bio">
+            <p>Noémie est titulaire d'un master en pédagogie musicale, d'un master en interprétation musicale, et a gagné le Prix Musique en 2014. Elle entamera prochainement un master en gestion de son agenda très très chargé.</p>
+            <p>Elle donne des cours de <strong>saxophone</strong>, ce qui est plus logique que si elle avait donné des cours de sculpture sur bois, même si au final, le saxophone est un instrument de la famille des bois.</p>
+            <p>Noémie est la cheffe des <strong>costumes</strong> pour Look See Go. C'est elle qui a interdit à Olivier de porter une chemise jaune, ce qui a conduit à un incident diplomatique d'ampleur, parce qu'Olivier aime beaucoup le jaune (voir plus bas).</p>
+            <p>Elle est beaucoup trop occupée et n'a donc pas le temps de se décrire sur ce site. L'auteur de ces quelques lignes s'en charge donc. Selon lui, Noémie aime beaucoup les pokémons de type glace, la musique sacrée, le <strong>tennis de table</strong> et les grands espaces. Elle n'aime pas : les chemises jaunes, le moustique tigre et les langues germaniques.</p>
+            <p class="aside">Mais le mieux, ce serait de lui demander.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik flip" id="nadia">
+        <figure><img src="../assets/zikos/nadia.jpg" alt="Nadia avec son saxophone baryton" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Nadia</h3>
+          <span class="zik-role">Saxophone baryton</span>
+          <div class="zik-bio">
+            <p>Nadia ne tergiverse pas, ça doit lui venir de ses racines argentines. Ado, elle a décidé de vivre de la musique, un point c'est tout. Après deux <strong>masters</strong> de saxophone (pédagogie et performance), elle occupe désormais ses jours à essayer de former la relève de Look See Go. Le reste du temps, elle choisit soigneusement ses acolytes musicaux pour s'extasier sur de la musique baroque, se déchaîner sur des <strong>délires</strong> de musique contemporaine de haut vol et surtout répéter ses par-cœur, déjà qu'elle sait toujours pas quel morceau jouer quand on lui balance le titre…</p>
+            <p>De nature asociale, il lui a fallu 4 ans pour adresser la parole aux membres du groupe. Du coup, on ne sait pas grand-chose de cette mystérieuse créature, si ce n'est qu'elle déteste le froid et le <strong>vin chaud</strong>, qu'elle adore le dulce de leche et rigoler très très fort avec sa collègue de fœhn qui aime aussi rigoler très très fort. Il paraît qu'elle est aussi <strong>amoureuse</strong> pas du tout secrètement d'un gars du groupe, à confirmer…</p>
+            <p class="aside">Elle a choisi le plus gros saxophone parce qu'elle croit que ça vous impressionne. Laissez-la le croire, ça l'encourage.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== TROMPETTES ===================== -->
+  <section class="register" aria-labelledby="reg-tp">
+    <div class="wrap">
+      <div class="register-head">
+        <h2 id="reg-tp">Look See Trumpets</h2>
+        <p>Trois trompettes</p>
+      </div>
+
+      <article class="zik" id="bertrand">
+        <figure><img src="../assets/zikos/bertrand.jpg" alt="Bertrand avec sa trompette argentée" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Bertrand</h3>
+          <span class="zik-role">Trompette</span>
+          <div class="zik-bio">
+            <p>Bertrand possède des <strong>poules</strong>, et cela devrait suffire à imposer un profond respect au personnage.</p>
+            <p>Bertrand possède également une mâchoire en acier trempé, ce qui lui permet de claquer des <strong>suraigus</strong> très fort et très longtemps, pour le plus grand bonheur du public et de ses collègues de registre.</p>
+            <p>Bertrand a joué dans des brass d'excellence, dans des fanfares d'excellence, dans des concours où il fut <strong>excellent</strong>, ainsi qu'à l'armée où il fut plutôt <strong>quelconque</strong>.</p>
+            <p>Bertrand est également un papa accompli, un mari accompli, un sportif accompli, et il a gravi le <strong>Kilimandjaro</strong>, ce qui est presque autant impressionnant que de posséder des poules.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik flip" id="jean-didier">
+        <figure><img src="../assets/zikos/jean-didier.jpg" alt="Jean-Didier avec sa trompette" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Jean-Didier</h3>
+          <span class="zik-role">Trompette</span>
+          <div class="zik-bio">
+            <p>Jean-Didier a démarré à quatre pattes, de la poussière des chantiers jusqu'au faste des décors de vitrines pour exposer les montres à <strong>Federer</strong>. Rodj' s'inspira d'ailleurs de la célèbre « BBC » de l'époque pour lancer sa propre fondation.</p>
+            <p>En parallèle à la déco, il a toujours soufflé dans des tuyaux de cuivre, en classique, en brass, puis, malgré son âge respectable, en jazz.</p>
+            <p>C'est aussi un amoureux de la <strong>nature</strong>, des changements de saisons en montagne, et il a de plus en plus de peine à redescendre en plaine. Bien dans son petit <strong>mazot</strong> avec Sandrine, il a dirigé plusieurs fanfares valaisannes, vaudoises et fribourgeoises, assez pour apprécier la fondue et la raclette (mais un peu moins le papet).</p>
+            <p class="aside">Il souhaite de la bonne musique et un mazot dans la Vallée d'Illiez pour tout le monde.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik" id="yorick">
+        <figure><img src="../assets/zikos/yorick.jpg" alt="Yorick avec sa trompette dorée" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Yorick</h3>
+          <span class="zik-role">Trompette</span>
+          <div class="zik-bio">
+            <p>Yorick est comme les chats : il a eu plusieurs vies, aime se faire nourrir sans faire d'effort et est apprécié des grand-mamans du monde entier.</p>
+            <p>Tour à tour gestionnaire en tourisme, directeur musical, employé de l'administration fédérale, musicien, réalisateur de courts-métrages, chef de course au Club Alpin Suisse, accompagnateur en montagne, <strong>alpiniste</strong>, ultra-traileur et auteur d'un seul spectacle, il ne connaît en revanche pas grand-chose au conflit sino-soviétique de 1969, ni aux substitutions tritoniques, ni à la pose de <strong>carrelage mural</strong>.</p>
+            <p>Yorick a dirigé des ensembles en <strong>Gruyère</strong> durant 10 ans, ce qui fait qu'il aime beaucoup la Gruyère, mais également les montagnes, ses amis, les montagnes, Look See Go, les <strong>montagnes</strong>, courir 170 km d'une traite, le cervelas, son village natal, les alpagas et les montagnes. En revanche, il n'aime pas trop les tiques, ni arriver à l'heure, ni les crevasses.</p>
+            <p class="aside">Yorick a une trompette <strong>tatouée</strong> sur le bras car il lui arrive d'oublier la vraie quand il a des concerts. Mais il s'en fout car il est finisher de l'UTMB et il a un bassin bionique.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== TROMBONES ===================== -->
+  <section class="register" aria-labelledby="reg-tb">
+    <div class="wrap">
+      <div class="register-head">
+        <h2 id="reg-tb">Look See Trombones</h2>
+        <p>Deux trombones</p>
+      </div>
+
+      <article class="zik" id="mathieu">
+        <figure><img src="../assets/zikos/mathieu.jpg" alt="Mathieu avec son trombone" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Mathieu</h3>
+          <span class="zik-role">Trombone</span>
+          <div class="zik-bio">
+            <p>Mathieu nous vient du Bouveret, au bout du bout du bout du Valais. Il vient tellement du bout du Valais que parfois on lui explique que ce n'est plus vraiment le Valais.</p>
+            <p>Entre <strong>sérieux</strong> et rigolades, il baigne dans la musique avec passion. Fanfare, brass, orchestre, direction et chant jalonnent son parcours. Toujours prêt à explorer de nouveaux <strong>horizons</strong>, il rejoint Look See Go en 2018 (et quel kif !) suite à l'appel du pied d'une talentueuse saxophoniste dont nous tairons le nom ici.</p>
+            <p>Attiré par une multitude de styles, il troque parfois son trombone pour une basse électrique. Audiophile averti, il sait trier le bon son de l'ivraie. Et en cuisine, il a même un bouquin de Philippe <strong>Etchebest</strong>.</p>
+            <p class="aside">Mathieu, le musicien du bout du Valais, qui fait swinguer les notes et mitonne les rires, un tromboniste au talent <strong>épicé</strong> et à la basse bien assaisonnée !</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik flip" id="victor">
+        <figure><img src="../assets/zikos/victor.jpg" alt="Victor avec son trombone" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Victor</h3>
+          <span class="zik-role">Trombone</span>
+          <div class="zik-bio">
+            <p>Victor est valaisan et (trop) fier de l'être.</p>
+            <p>C'est un <strong>artiste</strong> touche-à-tout, allant de la saqueboute au concours de descente de gentiane. Il met un point d'honneur à valoriser la musique amateur en Suisse romande. Il fait donc partie d'autant d'ensembles en tant que musicien, chef musical ou membre de différentes commissions.</p>
+            <p>Pour éliminer les raclettes, il part dans les montagnes à vélo, à pied ou à peau de phoque. Pour occuper ses dimanches pluvieux, il n'a qu'une seule activité : jouer au <strong>jass</strong>.</p>
+            <p>Dans la vie, Victor aime faire le con, la couleur rose, jouer du trombone, danser, chanter et partir en piste. Tout ça donne un <strong>cocktail</strong> un peu fou qu'il met au profit de LookSeeGo.</p>
+            <p class="aside">Victor pourrait être l'homme parfait mais il rate parfois ses demandes en mariage.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== RYTHMIQUE ===================== -->
+  <section class="register" aria-labelledby="reg-dnb">
+    <div class="wrap">
+      <div class="register-head">
+        <h2 id="reg-dnb">Look See Drum'n'Bass</h2>
+        <p>Percussions et sousaphone</p>
+      </div>
+
+      <article class="zik" id="olivier">
+        <figure><img src="../assets/zikos/olivier.jpg" alt="Olivier avec sa caisse claire" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Olivier</h3>
+          <span class="zik-role">Percussions</span>
+          <div class="zik-bio">
+            <p>Olivier Cordonier habite <strong>Chermignon</strong>, ce qui l'a automatiquement propulsé « chef des finances » de Look See Go.</p>
+            <p>Il a un CV <strong>impressionnant</strong>, tant au niveau professionnel que musical. On pense donc qu'en vrai, Olivier est un agent secret.</p>
+            <p>Il joue dans la fanfare « La Cécilia » de Chermignon, dont les musiciens sont communément appelés « les <strong>Jaunes</strong> ». La couleur jaune de ce site a d'ailleurs été choisie en l'honneur d'Olivier.</p>
+            <p class="aside">Olivier aime beaucoup dormir dans des <strong>dortoirs</strong>. En revanche, il déteste les week-ends musicaux sur deux jours, parce qu'on pourrait tout faire en 2 heures.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik flip" id="joseph">
+        <figure><img src="../assets/zikos/joseph.jpg" alt="Joseph avec son sousaphone blanc au logo LookSeeGo" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Joseph</h3>
+          <span class="zik-role">Sousaphone</span>
+          <div class="zik-bio">
+            <p>Issu du monde des fanfares traditionnelles, Joseph a tour à tour joué de l'euphonium, de l'alto, du tuba, du trombone et de la percussion avec pléthore d'ensembles musicaux de Romandie avant d'opter définitivement pour le <strong>sousaphone</strong>.</p>
+            <p>C'est lors de ses 2 ans de vie parisienne qu'il découvre le phénomène des fanfares de rue, qu'il ramène dans ses bagages à son retour en créant d'abord In The Spirit, avant d'être à l'origine du projet Look See Go.</p>
+            <p>Joseph aime avant tout enseigner la musique à ses nombreux élèves et, le reste du temps, refaire le monde autour d'un bon et <strong>copieux repas</strong>, ou simplement rire de tout, mais pas avec n'importe qui.</p>
+            <p class="aside">Adepte de la célèbre formule « Le gras, c'est la vie », son moment préféré, c'est lorsqu'il faut passer à <strong>table</strong>.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="zik" id="kilian">
+        <figure><img src="../assets/zikos/kilian.jpg" alt="Kilian avec ses baguettes" width="800" height="1000" loading="lazy"></figure>
+        <div>
+          <h3 class="zik-name">Kilian</h3>
+          <span class="zik-role">Percussions</span>
+          <div class="zik-bio">
+            <p>Kilian est originaire d'Orsières, habite Orsières et joue dans la fanfare « L'Echo d'Orny », d'Orsières.</p>
+            <p>Kilian est le membre du groupe préféré de Nadia et Noémie, avec qui il entretient des conversations toujours <strong>courtoises</strong>.</p>
+            <p>À côté de son poste d'associé gérant <a href="https://hdcam.ch/" rel="noopener" target="_blank">dans une entreprise qui fonctionne super bien</a>, il comble son emploi du temps comme <strong>professeur</strong> de percussion depuis 2002 dans des écoles de musique de fanfares régionales, ainsi que de batterie en privé, afin d'assouvir au mieux sa passion.</p>
+            <p class="aside">Kilian est souvent appelé en <strong>renfort</strong> comme percussionniste dans de nombreuses fanfares, parce qu'il est très très fort, comme tous les gens d'<strong>Orsières</strong>.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="band-yellow" style="margin-top: clamp(64px, 10vw, 112px);" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">Les voir en vrai ?</h2>
+      <p class="lead">Les dix débarquent dans votre festival ou votre fête. Formules, tarifs et fiche technique sur la page dédiée.</p>
+      <p style="margin-top: 2rem;"><a class="btn btn-main" href="../../">Booker la LookSeeTeam</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:production@lookseego.com">production@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>

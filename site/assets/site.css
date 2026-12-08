@@ -1,0 +1,92 @@
+/* =========================================================
+   LookSeeGo Street Band · feuille de style commune du site
+   Codes : Fira Sans, titres en capitales grasses,
+   noir + jaune #FFCC00, fond blanc cassé, texte gris foncé.
+   ========================================================= */
+
+:root {
+  --noir: #000;
+  --noir-doux: #161817;
+  --jaune: #FFCC00;
+  --fond: #FCFEFC;
+  --texte: #434745;
+  --gris-clair: #E7E9E8;
+  --gris: #6A6F6C;
+  --trait-sombre: #2A2D2B;
+  --max: 1120px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Fira Sans", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+ul { list-style: none; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+.on-light a:focus-visible { outline-color: var(--noir); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+.skip { position: absolute; left: -9999px; top: 0; background: var(--jaune); color: var(--noir); padding: 10px 16px; z-index: 100; font-weight: 700; }
+.skip:focus { left: 12px; top: 12px; }
+
+/* Titres façon site */
+h1, h2 { font-weight: 800; text-transform: uppercase; color: var(--noir); line-height: 1.02; letter-spacing: .005em; }
+h2 { font-size: clamp(2rem, 4.4vw, 3.375rem); }
+h3 { font-weight: 800; color: var(--noir); }
+.lead { font-size: 1.25rem; font-weight: 300; max-width: 56ch; margin-top: 1.1rem; }
+.marker { background: linear-gradient(transparent 62%, var(--jaune) 62%, var(--jaune) 92%, transparent 92%); }
+
+/* ---------- En-tête et navigation ---------- */
+.site-header { background: var(--noir); color: #fff; position: sticky; top: 0; z-index: 50; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 72px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; font-weight: 800; text-transform: uppercase; letter-spacing: .02em; }
+.brand svg { width: 38px; height: 42px; fill: currentColor; }
+.nav ul { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.nav a { text-decoration: none; font-weight: 500; font-size: 1.0625rem; padding: 6px 0; border-bottom: 3px solid transparent; transition: color .2s; }
+.nav a:hover { color: var(--jaune); }
+.nav a[aria-current="page"] { color: var(--jaune); border-bottom-color: var(--jaune); }
+.nav-toggle { display: none; }
+@media (max-width: 900px) {
+  .nav-toggle { display: block; position: relative; }
+  .nav-toggle summary { list-style: none; cursor: pointer; font-weight: 700; border: 2px solid #fff; padding: 6px 14px; }
+  .nav-toggle summary::-webkit-details-marker { display: none; }
+  .nav-toggle[open] summary { background: var(--jaune); color: var(--noir); border-color: var(--jaune); }
+  .nav-toggle .nav { position: absolute; right: 0; top: calc(100% + 14px); background: var(--noir); padding: 16px 24px 20px; min-width: 230px; border-top: 3px solid var(--jaune); }
+  .nav-toggle .nav ul { flex-direction: column; gap: 6px; }
+  .nav-desktop { display: none; }
+}
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-block; text-decoration: none; font-weight: 600; font-size: 1.0625rem; padding: 15px 26px; border: 2px solid var(--noir); transition: color .2s, background-color .2s; }
+.btn-main { background: var(--noir); color: #fff; }
+.btn-main:hover { color: var(--jaune); }
+.btn-ghost { background: transparent; color: var(--noir); }
+.btn-ghost:hover { background: var(--noir); color: var(--jaune); }
+
+/* ---------- Bandes ---------- */
+.band-yellow { background: var(--jaune); color: var(--noir); padding: clamp(64px, 10vw, 112px) 0; }
+.band-yellow .lead { color: var(--noir); font-weight: 400; }
+.band-yellow .btn-main:hover { color: var(--jaune); }
+
+/* ---------- Pied de page ---------- */
+.site-footer { background: var(--noir); color: #B9BDBA; padding: 40px 0; font-size: .9688rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px 40px; }
+.site-footer .foot-brand { display: flex; align-items: center; gap: 16px; }
+.site-footer svg { width: 44px; height: 49px; fill: #fff; flex: none; }
+.site-footer a { color: #fff; font-weight: 600; text-underline-offset: 4px; }
+.site-footer a:hover { color: var(--jaune); }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn, .nav a { transition: none; }
+}
