@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>En images · LookSeeGo Street Band</title>
+<meta name="description" content="LookSeeGo en photos et en vidéo : le teaser, la sortie d'été au Tessin pour les 10 ans, le shooting 2024 et les archives du groupe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---------- Page En images ---------- */
+.img-hero { padding: clamp(48px, 8vw, 96px) 0 0; }
+.img-hero .kicker { display: inline-block; background: var(--noir); color: var(--jaune); font-weight: 700; padding: 4px 10px; margin-bottom: 18px; }
+.img-hero h1 { font-size: clamp(3rem, 10vw, 8rem); }
+.jump { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 8px; }
+.jump a { text-decoration: none; font-weight: 600; font-size: 1rem; padding: 8px 14px; border: 2px solid var(--noir); color: var(--noir); transition: background-color .2s, color .2s; }
+.jump a:hover { background: var(--noir); color: var(--jaune); }
+
+.block { padding-top: clamp(56px, 9vw, 104px); }
+.block-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; border-bottom: 3px solid var(--noir); padding-bottom: 14px; }
+.block-head p { color: var(--gris); }
+
+.video { margin-top: 32px; aspect-ratio: 16 / 9; background: var(--noir); }
+.video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Galerie en colonnes : chaque photo garde ses proportions */
+.gallery { margin-top: 32px; columns: 3 280px; column-gap: 16px; }
+.gallery li { break-inside: avoid; margin-bottom: 16px; }
+.g-item { display: block; position: relative; background: var(--gris-clair); outline-offset: 4px; }
+.g-item img { width: 100%; transition: opacity .2s; }
+.g-item::after { content: ""; position: absolute; inset: 0; border: 0 solid var(--jaune); transition: border-width .15s; pointer-events: none; }
+.g-item:hover::after, .g-item:focus-visible::after { border-width: 6px; }
+.gallery.duo { columns: 2 320px; }
+
+/* Visionneuse */
+.lightbox { border: 0; padding: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: rgba(0,0,0,.94); color: #fff; }
+.lightbox::backdrop { background: rgba(0,0,0,.94); }
+.lightbox .stage { position: absolute; inset: 64px 72px 72px; display: flex; align-items: center; justify-content: center; }
+.lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox .cap { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; font-weight: 600; color: #D6DAD7; padding: 0 20px; }
+.lightbox button { position: absolute; background: var(--noir); color: var(--jaune); border: 2px solid var(--jaune); width: 48px; height: 48px; font-size: 1.5rem; font-weight: 800; cursor: pointer; display: grid; place-items: center; }
+.lightbox button:hover { background: var(--jaune); color: var(--noir); }
+.lightbox .close { top: 12px; right: 12px; }
+.lightbox .prev { left: 12px; top: 50%; transform: translateY(-50%); }
+.lightbox .next { right: 12px; top: 50%; transform: translateY(-50%); }
+@media (max-width: 600px) { .lightbox .stage { inset: 64px 8px 120px; } .lightbox .prev, .lightbox .next { top: auto; bottom: 56px; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) { .jump a, .g-item img, .g-item::after { transition: none; } }
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://www.lookseego.com/" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="https://www.lookseego.com/">Accueil</a></li>
+        <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+        <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+        <li><a href="../les-zikos/">Les Zikos</a></li>
+        <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+        <li><a href="./" aria-current="page">En images</a></li>
+        <li><a href="../festivals/">Festivals</a></li>
+        <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="https://www.lookseego.com/">Accueil</a></li>
+          <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+          <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+          <li><a href="../les-zikos/">Les Zikos</a></li>
+          <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+          <li><a href="./" aria-current="page">En images</a></li>
+          <li><a href="../festivals/">Festivals</a></li>
+          <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<main id="contenu" class="on-light">
+
+  <section class="img-hero">
+    <div class="wrap">
+      <span class="kicker">#LookSeePorn</span>
+      <h1><span class="marker">En images</span></h1>
+      <p class="lead">Cortèges, scènes, coulisses et chaussettes : plus de 10 ans de secousses, en vidéo et en photos. Cliquez sur une photo pour l'agrandir.</p>
+      <nav class="jump" aria-label="Aller directement à une rubrique">
+        <a href="#teaser">Le teaser</a><a href="#tessin">Été 2026 au Tessin</a><a href="#shooting">Shooting 2024</a><a href="#archives">Archives</a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="block" id="teaser" aria-labelledby="t-teaser">
+    <div class="wrap">
+      <div class="block-head"><h2 id="t-teaser">Le teaser</h2><p>2024</p></div>
+      <div class="video">
+        <iframe src="https://www.youtube-nocookie.com/embed/WP6VZhGppPw?rel=0" title="Look See Go Streetband, teaser 2024"
+                loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="tessin" aria-labelledby="t-tessin">
+    <div class="wrap">
+      <div class="block-head"><h2 id="t-tessin">Été 2026 : 10 ans au Tessin</h2><p>Sortie d'anniversaire</p></div>
+      <ul class="gallery duo">
+        <li><a class="g-item" href="../assets/galerie/tessin-cortege.jpg" data-caption="Été 2026 · En cortège dans les ruelles"><img src="../assets/galerie/tessin-cortege-petit.jpg" alt="LookSeeGo en cortège dans une ruelle du Tessin, sousaphone au logo du groupe en tête, au milieu des passants" loading="lazy"></a></li>
+        <li><a class="g-item" href="../assets/galerie/tessin-bellinzona.jpg" data-caption="Été 2026 · Bellinzona"><img src="../assets/galerie/tessin-bellinzona-petit.jpg" alt="Les musiciens en t-shirt noir, casquettes et lunettes de soleil, posent avec leurs instruments devant la forteresse de Bellinzona" loading="lazy"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="shooting" aria-labelledby="t-shooting">
+    <div class="wrap">
+      <div class="block-head"><h2 id="t-shooting">Shooting 2024</h2><p>Les portraits individuels sont sur <a href="../les-zikos/">Les Zikos</a></p></div>
+      <ul class="gallery">
+        <li><a class="g-item" href="../assets/groupe/vue-du-dessus.jpg" data-caption="Shooting 2024 · Vue du dessus"><img src="../assets/groupe/vue-du-dessus-petit.jpg" alt="Les dix musiciens vus du dessus en train de jouer, le sousaphone blanc au logo LookSeeGo au centre" loading="lazy"></a></li>
+        <li><a class="g-item" href="../assets/groupe/verriere.jpg" data-caption="Shooting 2024 · La verrière"><img src="../assets/groupe/verriere-petit.jpg" alt="Les dix musiciens assis et debout devant une grande verrière, instruments à la main" loading="lazy"></a></li>
+        <li><a class="g-item" href="../assets/groupe/chaussettes.jpg" data-caption="Shooting 2024 · Les chaussettes"><img src="../assets/groupe/chaussettes-petit.jpg" alt="Les jambes des dix musiciens alignés, chaussettes de toutes les couleurs et instruments posés au sol" loading="lazy"></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="archives" aria-labelledby="t-archives">
+    <div class="wrap">
+      <div class="block-head"><h2 id="t-archives">Archives</h2><p>Les années d'avant</p></div>
+      <!-- Photos encore hébergées chez Jimdo : à copier dans site/assets/galerie/ avant l'arrêt de Jimdo. -->
+      <ul class="gallery">
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/iaa17117e1df8eb7d/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 1/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/iaa17117e1df8eb7d/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 1 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i11ae8decbdcb7fdb/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 2/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i11ae8decbdcb7fdb/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 2 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i38f3e899e44e4879/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 3/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i38f3e899e44e4879/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 3 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i6c4b88f185f7bd58/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 4/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i6c4b88f185f7bd58/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 4 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i45bed737a7a65efa/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 5/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i45bed737a7a65efa/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 5 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i6191faabcc5a5f6c/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 6/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i6191faabcc5a5f6c/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 6 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ifeec75927a9791d4/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 7/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ifeec75927a9791d4/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 7 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i76df2113d930fe5e/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 8/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i76df2113d930fe5e/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 8 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ic14c02ce83358436/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 9/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ic14c02ce83358436/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 9 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ibe52a5699df21859/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 10/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ibe52a5699df21859/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 10 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i8b6668760116945d/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 11/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i8b6668760116945d/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 11 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/if2e5019c02b2e77a/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 12/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/if2e5019c02b2e77a/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 12 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ie0714e3e81122195/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 13/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ie0714e3e81122195/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 13 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i72ac814aa174e87f/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 14/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i72ac814aa174e87f/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 14 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ia157749857d9b8d8/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 15/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ia157749857d9b8d8/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 15 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i3c590ca2513b7e34/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 16/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i3c590ca2513b7e34/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 16 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i4cc58ae8f3cad6f0/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 17/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i4cc58ae8f3cad6f0/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 17 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i33fa4fcd4ea00b62/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 18/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i33fa4fcd4ea00b62/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 18 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i5fefb202a340324a/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 19/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i5fefb202a340324a/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 19 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/idff5cfd2eb5b0b5c/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 20/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/idff5cfd2eb5b0b5c/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 20 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/ia74a038dc600468b/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 21/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/ia74a038dc600468b/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 21 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i6995e1af7a6974d8/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 22/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i6995e1af7a6974d8/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 22 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i0d7e552b0d8fe6a3/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 23/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i0d7e552b0d8fe6a3/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 23 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/i1d6e1dcd961dad02/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 24/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/i1d6e1dcd961dad02/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 24 sur 25" loading="lazy"></a></li>
+        <li><a class="g-item" href="https://image.jimcdn.com/app/cms/image/transf/dimension=1800x1800:format=jpg/path/s49ae1e1002f2a41d/image/icfc05986bc52deb4/version/1751964496/image.jpg" data-caption="Archives LookSeeGo · 25/25"><img src="https://image.jimcdn.com/app/cms/image/transf/dimension=800x1600:format=jpg/path/s49ae1e1002f2a41d/image/icfc05986bc52deb4/version/1751964496/image.jpg" alt="Photo d'archive de LookSeeGo, 25 sur 25" loading="lazy"></a></li>
+      </ul>
+      <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
+    </div>
+  </section>
+
+  <section class="band-yellow" style="margin-top: clamp(64px, 10vw, 112px);" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">La suite sur Instagram</h2>
+      <p class="lead">Les sorties, les coulisses et les vidéos des derniers concerts, en direct de la rue.</p>
+      <p style="margin-top: 2rem;"><a class="btn btn-main" href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Suivre @lookseego</a></p>
+    </div>
+  </section>
+</main>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+  <div class="stage"><img alt=""></div>
+  <p class="cap"></p>
+  <button class="close" type="button" aria-label="Fermer">×</button>
+  <button class="prev" type="button" aria-label="Photo précédente">‹</button>
+  <button class="next" type="button" aria-label="Photo suivante">›</button>
+</dialog>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:production@lookseego.com">production@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+/* Visionneuse : ouvre la photo en grand, flèches et clavier pour naviguer, Échap pour fermer */
+(function () {
+  var box = document.getElementById('lightbox');
+  if (!box || !box.showModal) return;              // sans <dialog>, les liens ouvrent simplement la photo
+  var items = Array.prototype.slice.call(document.querySelectorAll('.g-item'));
+  var img = box.querySelector('img'), cap = box.querySelector('.cap'), i = 0, lastFocus = null;
+  function show(n) {
+    i = (n + items.length) % items.length;
+    var a = items[i];
+    img.src = a.href; img.alt = a.querySelector('img').alt;
+    cap.textContent = a.getAttribute('data-caption') + '  ·  ' + (i + 1) + ' / ' + items.length;
+  }
+  items.forEach(function (a, n) {
+    a.addEventListener('click', function (e) { e.preventDefault(); lastFocus = a; show(n); box.showModal(); });
+  });
+  box.querySelector('.close').addEventListener('click', function () { box.close(); });
+  box.querySelector('.prev').addEventListener('click', function () { show(i - 1); });
+  box.querySelector('.next').addEventListener('click', function () { show(i + 1); });
+  box.addEventListener('click', function (e) { if (e.target === box || e.target.classList.contains('stage')) box.close(); });
+  box.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(i - 1);
+    if (e.key === 'ArrowRight') show(i + 1);
+  });
+  box.addEventListener('close', function () { img.src = ''; if (lastFocus) lastFocus.focus(); });
+  var x0 = null;                                   // glisser du doigt sur mobile
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) {
+    if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 50) show(i + (dx < 0 ? 1 : -1));
+  });
+})();
+</script>
+</body>
+</html>
