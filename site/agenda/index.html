@@ -76,6 +76,7 @@
 .map-legend .p { background: var(--noir); border: 2px solid var(--jaune); }
 .map-legend .u { background: var(--jaune); border: 2px solid var(--noir); }
 .leaflet-container { font-family: "Fira Sans", sans-serif; }
+#carte .leaflet-tile-pane { filter: grayscale(1) contrast(.92) brightness(1.04); } /* fond sobre, les points ressortent */
 .leaflet-popup-content-wrapper { border-radius: 0; border: 2px solid var(--noir); box-shadow: none; }
 .leaflet-popup-content { margin: 14px 16px; font-size: .9375rem; line-height: 1.45; min-width: 200px; }
 .pop h3 { font-size: 1.125rem; text-transform: uppercase; margin: 0 0 2px; }
@@ -291,8 +292,8 @@
       (groups[p.name] = groups[p.name] || { p: p, items: [] }).items.push(e);
     });
     var map = L.map("carte", { scrollWheelZoom: false, zoomControl: true });
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
-      maxZoom: 18, subdomains: "abcd",
+    L.tileLayer("https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}.png?key=cb1_5nmj_1_def1d9c77205f856d053a164", {
+      maxZoom: 18,
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
     }).addTo(map);
     var bounds = [], nPlaces = 0, nPlayed = 0;
