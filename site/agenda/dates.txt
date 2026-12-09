@@ -115,7 +115,7 @@
 2022-10-29 ; ; Fête des Vieux Costumes ; Champéry/VS ;
 2022-10-28 ; ; Comptoir gruyérien ; Bulle/FR ;
 2022-10-01 ; ; Vertic'Alp ; Reppaz/VS ;
-2022-09-16 ; ; Soirée privée ; ;
+2022-09-16 ; ; Souper de soutien ; Granges/VS ;
 2022-09-03 ; ; Marché ; Chernex/VD ;
 2022-09-02 ; ; Swisspeaks ; Le Bouveret/VS ;
 2022-08-28 ; ; Au quai? OK! ; La-Tour-de-Peilz/VD ; http://www.au-quai-ok.ch/
@@ -130,7 +130,7 @@
 2022-06-17 ; ; Souper de soutien - Lion's Club Chablais ; Monthey/VS ;
 2022-06-02 ; ; Cérémonie de la pose du sapin ; Sion/VS ;
 2022-05-28 ; ; Festival des musiques du Bas-Valais ; Dorénaz/VS ;
-2022-04-09 ; ; Événement privé ; ;
+2022-04-09 ; ; Mariage ; Duillier/VD ;
 2022-02-26 ; ; Coupe du Monde de ski alpin ; Crans-Montana/VS ;
 
 # ---------- 2021 ----------
