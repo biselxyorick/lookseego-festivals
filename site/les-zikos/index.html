@@ -57,10 +57,18 @@
 .zik-bio a:hover { background: var(--jaune); }
 .zik-bio .aside { font-style: italic; color: var(--gris); }
 
-@media (prefers-reduced-motion: reduce) { .jump a { transition: none; } }
+.to-top {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-top: 24px;
+  background: var(--noir); color: var(--jaune); transition: background-color .2s, color .2s;
+}
+.to-top svg { width: 28px; height: 28px; fill: currentColor; }
+.to-top:hover { background: var(--jaune); color: var(--noir); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) { .jump a, .to-top { transition: none; } }
 </style>
 </head>
-<body>
+<body id="haut">
 <a class="skip" href="#contenu">Aller au contenu</a>
 
 <header class="site-header">
@@ -133,6 +141,7 @@
             <p>Elle est beaucoup trop occupée et n'a donc pas le temps de se décrire sur ce site. L'auteur de ces quelques lignes s'en charge donc. Selon lui, Noémie aime beaucoup les pokémons de type glace, la musique sacrée, le <strong>tennis de table</strong> et les grands espaces. Elle n'aime pas : les chemises jaunes, le moustique tigre et les langues germaniques.</p>
             <p class="aside">Mais le mieux, ce serait de lui demander.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -146,6 +155,7 @@
             <p>De nature asociale, il lui a fallu 4 ans pour adresser la parole aux membres du groupe. Du coup, on ne sait pas grand-chose de cette mystérieuse créature, si ce n'est qu'elle déteste le froid et le <strong>vin chaud</strong>, qu'elle adore le dulce de leche et rigoler très très fort avec sa collègue de fœhn qui aime aussi rigoler très très fort. Il paraît qu'elle est aussi <strong>amoureuse</strong> pas du tout secrètement d'un gars du groupe, à confirmer…</p>
             <p class="aside">Elle a choisi le plus gros saxophone parce qu'elle croit que ça vous impressionne. Laissez-la le croire, ça l'encourage.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
     </div>
@@ -169,6 +179,7 @@
             <p>Bertrand a joué dans des brass d'excellence, dans des fanfares d'excellence, dans des concours où il fut <strong>excellent</strong>, ainsi qu'à l'armée où il fut plutôt <strong>quelconque</strong>.</p>
             <p>Bertrand est également un papa accompli, un mari accompli, un sportif accompli, et il a gravi le <strong>Kilimandjaro</strong>, ce qui est presque autant impressionnant que de posséder des poules.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -183,6 +194,7 @@
             <p>C'est aussi un amoureux de la <strong>nature</strong>, des changements de saisons en montagne, et il a de plus en plus de peine à redescendre en plaine. Bien dans son petit <strong>mazot</strong> avec Sandrine, il a dirigé plusieurs fanfares valaisannes, vaudoises et fribourgeoises, assez pour apprécier la fondue et la raclette (mais un peu moins le papet).</p>
             <p class="aside">Il souhaite de la bonne musique et un mazot dans la Vallée d'Illiez pour tout le monde.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -197,6 +209,7 @@
             <p>Yorick a dirigé des ensembles en <strong>Gruyère</strong> durant 10 ans, ce qui fait qu'il aime beaucoup la Gruyère, mais également les montagnes, ses amis, les montagnes, Look See Go, les <strong>montagnes</strong>, courir 170 km d'une traite, le cervelas, son village natal, les alpagas et les montagnes. En revanche, il n'aime pas trop les tiques, ni arriver à l'heure, ni les crevasses.</p>
             <p class="aside">Yorick a une trompette <strong>tatouée</strong> sur le bras car il lui arrive d'oublier la vraie quand il a des concerts. Mais il s'en fout car il est finisher de l'UTMB et il a un bassin bionique.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
     </div>
@@ -220,6 +233,7 @@
             <p>Attiré par une multitude de styles, il troque parfois son trombone pour une basse électrique. Audiophile averti, il sait trier le bon son de l'ivraie. Et en cuisine, il a même un bouquin de Philippe <strong>Etchebest</strong>.</p>
             <p class="aside">Mathieu, le musicien du bout du Valais, qui fait swinguer les notes et mitonne les rires, un tromboniste au talent <strong>épicé</strong> et à la basse bien assaisonnée !</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -235,6 +249,7 @@
             <p>Dans la vie, Victor aime faire le con, la couleur rose, jouer du trombone, danser, chanter et partir en piste. Tout ça donne un <strong>cocktail</strong> un peu fou qu'il met au profit de LookSeeGo.</p>
             <p class="aside">Victor pourrait être l'homme parfait mais il rate parfois ses demandes en mariage.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
     </div>
@@ -258,6 +273,7 @@
             <p>Il joue dans la fanfare « La Cécilia » de Chermignon, dont les musiciens sont communément appelés « les <strong>Jaunes</strong> ». La couleur jaune de ce site a d'ailleurs été choisie en l'honneur d'Olivier.</p>
             <p class="aside">Olivier aime beaucoup dormir dans des <strong>dortoirs</strong>. En revanche, il déteste les week-ends musicaux sur deux jours, parce qu'on pourrait tout faire en 2 heures.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -272,6 +288,7 @@
             <p>Joseph aime avant tout enseigner la musique à ses nombreux élèves et, le reste du temps, refaire le monde autour d'un bon et <strong>copieux repas</strong>, ou simplement rire de tout, mais pas avec n'importe qui.</p>
             <p class="aside">Adepte de la célèbre formule « Le gras, c'est la vie », son moment préféré, c'est lorsqu'il faut passer à <strong>table</strong>.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
 
@@ -286,6 +303,7 @@
             <p>À côté de son poste d'associé gérant <a href="https://hdcam.ch/" rel="noopener" target="_blank">dans une entreprise qui fonctionne super bien</a>, il comble son emploi du temps comme <strong>professeur</strong> de percussion depuis 2002 dans des écoles de musique de fanfares régionales, ainsi que de batterie en privé, afin d'assouvir au mieux sa passion.</p>
             <p class="aside">Kilian est souvent appelé en <strong>renfort</strong> comme percussionniste dans de nombreuses fanfares, parce qu'il est très très fort, comme tous les gens d'<strong>Orsières</strong>.</p>
           </div>
+          <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
         </div>
       </article>
     </div>
