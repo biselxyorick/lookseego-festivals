@@ -1,0 +1,21 @@
+/* ---------- Lecteur audio LookSeeGo (accueil + Les Sons) ---------- */
+.tracks { border-top: 1px solid #333; }
+.track { display: grid; grid-template-columns: 56px minmax(130px, 220px) minmax(0, 1fr) 92px; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid #333; color: #fff; }
+.track .play { width: 56px; height: 56px; border: 0; background: var(--jaune); cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
+.track .play:hover { transform: scale(1.06); }
+.track .play i { width: 0; height: 0; border-left: 16px solid var(--noir); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
+.track.on .play i { width: 16px; height: 18px; border: 0; margin: 0; background: linear-gradient(90deg, var(--noir) 0 5px, transparent 5px 11px, var(--noir) 11px 16px); }
+.track .tt { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 900; text-transform: uppercase; line-height: 1; color: #fff; }
+.track.on .tt { color: var(--jaune); }
+.wave { height: 56px; display: flex; align-items: center; gap: 2px; cursor: pointer; position: relative; }
+.wave i { flex: 1; min-width: 1px; background: #4A4E4C; border-radius: 1px; transition: background-color .12s; }
+.wave i.p { background: var(--jaune); }
+.wave:hover i:not(.p) { background: #6A6F6C; }
+.wave:focus-visible { outline: 2px solid var(--jaune); outline-offset: 4px; }
+.track .time { text-align: right; font-variant-numeric: tabular-nums; color: #BFC3C1; font-weight: 600; }
+@media (max-width: 640px) {
+  .track { grid-template-columns: 48px 1fr auto; gap: 10px 14px; }
+  .track .play { width: 48px; height: 48px; }
+  .wave { grid-column: 1 / -1; height: 44px; }
+  .track .time { grid-column: 3; grid-row: 1; }
+}

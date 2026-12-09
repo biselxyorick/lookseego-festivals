@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/player.css">
 <style>
 /* ================= Accueil ================= */
 
@@ -118,29 +119,9 @@
 .sons h2 { color: #fff; font-size: clamp(2.5rem, 7vw, 5rem); font-weight: 900; line-height: .9; }
 .sons h2 em { font-style: normal; color: var(--jaune); }
 .sons-head p { color: #BFC3C1; max-width: 32ch; }
-.tracks { border-top: 1px solid #333; }
-.track { display: grid; grid-template-columns: 56px minmax(130px, 220px) minmax(0, 1fr) 92px; gap: 18px; align-items: center; padding: 18px 0; border-bottom: 1px solid #333; }
-.track .play { width: 56px; height: 56px; border: 0; background: var(--jaune); cursor: pointer; display: grid; place-items: center; transition: transform .15s; }
-.track .play:hover { transform: scale(1.06); }
-.track .play i { width: 0; height: 0; border-left: 16px solid var(--noir); border-top: 10px solid transparent; border-bottom: 10px solid transparent; margin-left: 4px; }
-.track.on .play i { width: 16px; height: 18px; border: 0; margin: 0; background: linear-gradient(90deg, var(--noir) 0 5px, transparent 5px 11px, var(--noir) 11px 16px); }
-.track .tt { font-size: clamp(1.25rem, 2.4vw, 1.75rem); font-weight: 900; text-transform: uppercase; line-height: 1; }
-.track .tt small { display: block; margin-top: 6px; font-size: .8125rem; font-weight: 600; letter-spacing: .06em; color: #8C918E; }
-.wave { height: 56px; display: flex; align-items: center; gap: 2px; cursor: pointer; position: relative; }
-.wave i { flex: 1; min-width: 1px; background: #4A4E4C; border-radius: 1px; transition: background-color .12s; }
-.wave i.p { background: var(--jaune); }
-.wave:hover i:not(.p) { background: #6A6F6C; }
-.track .time { text-align: right; font-variant-numeric: tabular-nums; color: #BFC3C1; font-weight: 600; }
-.track.on .tt { color: var(--jaune); }
 .sons-foot { margin-top: 28px; color: #BFC3C1; }
 .sons-foot a { color: #fff; font-weight: 700; text-decoration-color: var(--jaune); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .sons-foot a:hover { color: var(--jaune); }
-@media (max-width: 640px) {
-  .track { grid-template-columns: 48px 1fr auto; gap: 10px 14px; }
-  .track .play { width: 48px; height: 48px; }
-  .wave { grid-column: 1 / -1; height: 44px; }
-  .track .time { grid-column: 3; grid-row: 1; }
-}
 
 /* ---------- Teaser ---------- */
 .teaser { padding: clamp(64px, 9vw, 112px) 0; }
@@ -193,7 +174,7 @@
       <ul>
         <li><a href="./" aria-current="page">Accueil</a></li>
         <li><a href="lookseequoi/">LookSeeQuoi?</a></li>
-        <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+        <li><a href="les-sons/">Les Sons</a></li>
         <li><a href="les-zikos/">Les Zikos</a></li>
         <li><a href="agenda/">L'agenda</a></li>
         <li><a href="en-images/">En images</a></li>
@@ -207,7 +188,7 @@
         <ul>
           <li><a href="./" aria-current="page">Accueil</a></li>
           <li><a href="lookseequoi/">LookSeeQuoi?</a></li>
-          <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+          <li><a href="les-sons/">Les Sons</a></li>
           <li><a href="les-zikos/">Les Zikos</a></li>
           <li><a href="agenda/">L'agenda</a></li>
           <li><a href="en-images/">En images</a></li>
@@ -275,8 +256,8 @@
         <h2 id="t-sons">Monte<br><em>le son</em></h2>
         <p>Nos compos, enregistrées en studio. À écouter fort, idéalement en dansant.</p>
       </div>
-      <div class="tracks" id="tracks"></div>
-      <p class="sons-foot">Toute la musique du groupe sur <a href="https://www.lookseego.com/les-sons/">la page Les Sons</a>.</p>
+      <div data-sons="compos" data-base="assets/sons/"></div>
+      <p class="sons-foot">Et pour nous entendre parler (oui, ça arrive)&nbsp;: <a href="les-sons/">la page Les Sons</a>.</p>
     </div>
   </section>
 
@@ -337,6 +318,8 @@
   </div>
 </footer>
 
+<script src="assets/sons/sons.js"></script>
+<script src="assets/player.js"></script>
 <script>
 (function () {
   var today = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Zurich" }).format(new Date());
@@ -426,76 +409,10 @@
       box.innerHTML = box.querySelector(".lbl").outerHTML + '<p class="none">Toutes nos dates sont sur <a href="agenda/">l\'agenda</a>.</p>';
     });
 
-  /* ---------- Lecteur audio maison ---------- */
-  var PEAKS = {"africa":[0.0,0.0,0.0,0.03,0.03,0.0,0.4,0.38,0.35,0.47,0.36,0.32,0.31,0.04,0.06,0.05,0.06,0.04,0.12,0.51,0.29,0.37,0.45,0.22,0.33,0.12,0.37,0.31,0.35,0.38,0.31,0.67,0.87,0.69,0.77,0.94,0.76,0.72,0.36,0.36,0.36,0.48,0.3,0.48,0.06,0.55,0.36,0.62,0.56,0.37,0.82,0.79,0.67,0.95,0.78,0.71,0.69,0.45,0.38,0.45,0.4,0.29,0.4,0.25,0.24,0.25,0.25,0.32,0.34,0.53,0.36,0.18,0.27,0.23,0.29,0.45,0.15,0.12,0.12,0.2,0.16,0.24,0.4,0.25,0.34,0.52,0.3,0.3,0.66,0.9,0.8,0.93,0.98,0.81,1.0,0.0],"guacamole":[0.08,0.0,0.04,0.14,0.28,0.21,0.41,0.33,0.28,0.52,0.45,0.53,0.64,0.37,0.57,0.68,0.62,0.61,0.49,0.62,0.8,0.44,0.58,0.77,0.72,0.61,0.67,0.68,0.79,0.49,0.0,0.0,0.1,0.04,0.0,0.0,0.01,0.11,0.28,0.03,0.11,0.03,0.13,0.17,0.27,0.15,0.51,0.6,0.25,0.29,0.21,0.29,0.42,0.23,0.5,0.35,0.21,0.22,0.21,0.13,0.55,0.41,0.49,0.56,0.57,0.41,0.56,0.67,0.67,0.55,0.52,0.78,0.56,0.43,0.61,0.62,0.78,0.57,0.49,0.75,0.92,0.27,0.22,0.12,0.25,0.37,0.33,0.43,0.51,1.0,0.88,1.0,0.76,0.84,0.31,0.0],"skarona":[0.04,0.0,0.0,0.13,0.05,0.18,0.19,0.22,0.24,0.17,0.69,0.45,0.5,0.58,0.36,0.82,0.36,0.42,0.58,0.4,0.06,0.01,0.05,0.09,0.27,0.28,0.49,0.54,0.42,0.51,0.38,0.59,0.43,0.48,0.77,0.43,0.39,0.03,0.07,0.0,0.2,0.19,0.24,0.03,0.11,0.23,0.17,0.29,0.09,0.26,0.3,0.21,0.43,0.36,0.0,0.04,0.0,0.06,0.21,0.17,0.2,0.17,0.23,0.33,0.57,0.45,0.67,0.43,0.58,0.63,0.38,0.89,0.36,0.6,0.85,0.84,0.85,0.84,0.86,1.0,0.95,0.71,0.85,0.19,0.18,0.75,0.64,0.7,0.4,0.54,0.64,0.69,0.85,0.99,1.0,0.21]};
-  var TRACKS = [
-    { id: "africa", titre: "Africa", fichier: "assets/sons/africa.mp3", duree: "3:49" },
-    { id: "guacamole", titre: "Guacamole", fichier: "assets/sons/guacamole.mp3", duree: "3:01" },
-    { id: "skarona", titre: "Skarona", fichier: "assets/sons/skarona.mp3", duree: "4:20" }
-  ];
-  var box = document.getElementById("tracks"), audio = new Audio(), cur = null;
-  audio.preload = "none";
-  function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ":" + ("0" + s % 60).slice(-2); }
-  box.innerHTML = TRACKS.map(function (t, i) {
-    var p = PEAKS[t.id] || [];
-    var bars = p.map(function (v) { return '<i style="height:' + Math.max(6, Math.round(6 + v * 94)) + '%"></i>'; }).join("");
-    return '<div class="track" data-i="' + i + '"><button class="play" type="button" aria-label="Écouter ' + esc(t.titre) + '"><i></i></button>' +
-      '<p class="tt">' + esc(t.titre) + '</p>' +
-      '<div class="wave" role="slider" tabindex="0" aria-label="Position dans ' + esc(t.titre) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' + bars + "</div>" +
-      '<p class="time"><span class="c">0:00</span> / ' + t.duree + "</p></div>";
-  }).join("");
-  var rows = box.querySelectorAll(".track");
-
-  function paint(row, frac) {
-    var bars = row.querySelectorAll(".wave i"), k = Math.round(frac * bars.length);
-    for (var b = 0; b < bars.length; b++) bars[b].classList.toggle("p", b < k);
-    row.querySelector(".wave").setAttribute("aria-valuenow", Math.round(frac * 100));
-  }
-  function setRow(row, on) {
-    row.classList.toggle("on", on);
-    var t = TRACKS[+row.getAttribute("data-i")];
-    row.querySelector(".play").setAttribute("aria-label", (on ? "Pause " : "Écouter ") + t.titre);
-  }
-  function load(i) {
-    if (cur === i) return;
-    if (cur !== null) { setRow(rows[cur], false); paint(rows[cur], 0); rows[cur].querySelector(".c").textContent = "0:00"; }
-    cur = i; audio.src = TRACKS[i].fichier;
-  }
-  function toggle(i) {
-    if (cur !== i) { load(i); audio.play(); return; }
-    if (audio.paused) audio.play(); else audio.pause();
-  }
-  Array.prototype.forEach.call(rows, function (row, i) {
-    row.querySelector(".play").addEventListener("click", function () { toggle(i); });
-    var w = row.querySelector(".wave");
-    function seekTo(frac) {
-      load(i);
-      var go = function () { audio.currentTime = frac * audio.duration; audio.play(); };
-      if (audio.readyState >= 1 && isFinite(audio.duration)) go(); else audio.addEventListener("loadedmetadata", go, { once: true }), audio.load();
-      paint(row, frac);
-    }
-    w.addEventListener("click", function (e) { var r = w.getBoundingClientRect(); seekTo((e.clientX - r.left) / r.width); });
-    w.addEventListener("keydown", function (e) {
-      if (cur !== i || !isFinite(audio.duration)) return;
-      if (e.key === "ArrowRight") { audio.currentTime = Math.min(audio.duration, audio.currentTime + 10); e.preventDefault(); }
-      if (e.key === "ArrowLeft") { audio.currentTime = Math.max(0, audio.currentTime - 10); e.preventDefault(); }
-    });
-  });
-  audio.addEventListener("play", function () { if (cur !== null) setRow(rows[cur], true); });
-  audio.addEventListener("pause", function () { if (cur !== null) setRow(rows[cur], false); });
-  audio.addEventListener("timeupdate", function () {
-    if (cur === null || !audio.duration) return;
-    paint(rows[cur], audio.currentTime / audio.duration);
-    rows[cur].querySelector(".c").textContent = fmt(audio.currentTime);
-  });
-  audio.addEventListener("ended", function () {   // enchaîne sur le morceau suivant
-    var nxt = cur + 1; if (nxt < TRACKS.length) { load(nxt); audio.play(); } else { setRow(rows[cur], false); }
-  });
-
   /* ---------- Teaser : YouTube ne se charge qu'au clic ---------- */
   var vid = document.getElementById("vid");
   vid.querySelector("button").addEventListener("click", function () {
-    audio.pause();
+    if (window.LSG_PLAYER) window.LSG_PLAYER.pause();
     vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/WP6VZhGppPw?autoplay=1&rel=0" title="LookSeeGo Street Band, teaser 2024" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
   });
 })();
