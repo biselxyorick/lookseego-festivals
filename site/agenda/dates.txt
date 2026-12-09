@@ -1,0 +1,231 @@
+# ============================================================
+#  AGENDA LOOKSEEGO : une ligne par date
+#
+#  Format :  date ; date de fin ; événement ; lieu ; lien
+#    - date : AAAA-MM-JJ (ex. 2027-01-01)
+#    - date de fin : seulement si l'événement dure plusieurs jours, sinon laisser vide
+#    - lien : facultatif
+#
+#  Exemple :
+#  2027-06-12 ; ; Fête de la Musique ; Sion/VS ; https://exemple.ch
+#
+#  L'ordre des lignes n'a pas d'importance : la page trie toute seule
+#  et range les dates passées dans « À jamais dans nos cœurs ».
+#  Une ligne qui commence par # est ignorée.
+# ============================================================
+
+# ---------- 2027 ----------
+2027-01-01 ; ; Festival « Musique et Neige » ; Les Diablerets/VD ; https://www.musique-et-neige.ch/
+2027-02-10 ; ; Championnats du monde de ski alpin 2027 ; Crans-Montana/VS ; https://www.cransmontana2027.ch/
+2027-02-12 ; ; Championnats du monde de ski alpin 2027 ; Crans-Montana/VS ; https://www.cransmontana2027.ch/
+2027-03-12 ; ; Nuit des Musées - 10 ans ; Sion/VS ;
+2027-05-08 ; ; Soirée de Gala - Festival FFLRC ; Fully/VS ; https://www.libertefully.com/general-6
+2027-08-28 ; ; Rallye des Jeunesses Valaisannes 2027 ; Champéry/VS ; https://www.rjvi2027.com/
+
+# ---------- 2026 ----------
+2026-10-22 ; ; Comptoir gruyérien ; Bulle/FR ;
+2026-09-12 ; ; La Vouvryenne - 150 ans ; Vouvry/VS ;
+2026-08-30 ; ; Foodtruck And Art Festival ; Payerne/VD ;
+2026-07-16 ; 2026-07-19 ; Look See Tour - 10 ans ; Tessin ;
+2026-07-11 ; ; Marché artisanal ; La Tsoumaz/VS ;
+2026-07-05 ; ; Fête de l'Abricot ; Saxon/VS ;
+2026-07-04 ; ; Swiss Holstein Awards ; Bière/VD ;
+2026-05-22 ; ; Festival FMSL ; St-Léonard/VS ;
+2026-05-15 ; ; Kiosque à musique - Fête fédérale des musiques ; Bienne/BE ;
+2026-05-15 ; ; Concert en extérieur / Place Ring ; Bienne/BE ;
+2026-05-09 ; ; Giron des musiques du Lavaux ; Mézières/VD ;
+2026-04-24 ; ; Festival ; Fully/VS ;
+2026-04-17 ; ; Event privé ; Vevey/VD ;
+2026-02-28 ; ; PALP Festival ; Bruson/VS ;
+
+# ---------- 2025 ----------
+2025-11-15 ; ; Mondial de la Fondue ; Tartegnin/VD ; https://www.mondialfondue.com/
+2025-11-08 ; ; Nuit des Musées ; Sion/VS ; https://ndmvs.ch/
+2025-10-25 ; ; Championnats du monde de la Raclette ; Morgins/VS ; https://www.regiondentsdumidi.ch/fr/championnats-du-monde-de-la-raclette-51274/
+2025-10-11 ; ; Foire d'automne ; Romainmôtier/VD ; https://lessonnailles.ch/
+2025-09-05 ; ; La Braderie d'Aigle ; Aigle/VD ; https://www.braderie-aigle.ch/
+2025-09-02 ; ; Réception du Président du Grand-Conseil ; Aigle/VD ;
+2025-08-16 ; ; Fête de l'Erable ; Isérables/VS ;
+2025-08-02 ; ; Verbier Festival ; La Chaux (Verbier)/VS ; https://www.verbierfestival.com/orchestra/lookseego-street-band/
+2025-08-01 ; ; Fête Nationale ; Prilly/VD ;
+2025-07-31 ; ; Fête Nationale ; Saillon/VS ;
+2025-07-19 ; ; Tournoi Populaire ; Orsières/VS ;
+2025-07-18 ; ; Couleur Pavé ; Granges (Sierre)/VS ; https://www.sierretourisme.ch/fr/Z28003/au-programme
+2025-07-13 ; ; Giron de l'Aubonne ; Aubonne - St-Oyens/VD ; https://www.stoyens2025.ch/
+2025-07-06 ; ; Rencontre des Jeunesses Gruyériennes 2025 ; Broc/FR ; https://rjg-2025.ch/
+2025-06-28 ; ; Manifestation privée ; Chalais/VS ;
+2025-06-21 ; ; Pissieu 4 Fest - Fête de la Musique ; Ayent/VS ;
+2025-05-31 ; ; Fête Cantonale des Musiques Fribourgeoises ; Bulle/FR ;
+2025-05-23 ; ; Giron des Musiques de la Veveyse ; Chardonnes/VD ;
+2025-05-17 ; ; Festival FFDCC ; Martigny/VS - CERM ;
+2025-04-10 ; ; CIMO ; Monthey/VS ;
+2025-03-29 ; ; Verbier Festival ; Verbier/VS ;
+2025-02-22 ; ; Coupe du monde de ski alpin ; Crans-Montana/VS ;
+
+# ---------- 2024 ----------
+2024-12-07 ; ; 125e anniversaire - Société d'artillerie de Lausanne ; Pully/VD ;
+2024-10-13 ; ; 20 ans « Los Diablos » ; Chippis/VS ;
+2024-09-15 ; ; Événement privé ; St-Maurice/VS ;
+2024-09-07 ; ; Tour de Romandie féminin ; Vercorin/VS ;
+2024-09-07 ; ; Festival Polyhandicap ; Cheseaux/VD ;
+2024-08-31 ; ; Génération Creb' - Fête au Village 2024 ; Crebelley/VD ;
+2024-08-30 ; ; Braderie ; Aigle/VD ;
+2024-08-24 ; ; Fête patronale ; Saxon/VS ;
+2024-08-18 ; ; Marché artisanal ; Col du Grand-St-Bernard/VS ;
+2024-08-17 ; ; Fartisana ; Monthey/VS ;
+2024-08-01 ; ; Fête nationale ; Orsières/VS ;
+2024-06-22 ; ; Fête des fifres et tambours ; Romont/FR ;
+2024-06-15 ; ; Giron des musiques du District d'Aigle ; Aigle/VD ;
+2024-06-14 ; ; Red Pigs Festival ; Payerne/VD ; https://www.redpigsfestival.ch/
+2024-05-18 ; ; Giron des musiques gruériennes ; Riaz/FR ;
+2024-05-03 ; ; Souper de gala ; Coppet/VD ;
+2024-03-23 ; ; Kiosque à musique ; St-Maurice/VS ;
+2024-02-24 ; ; Souper de soutien du BBC Monthey ; Monthey/VS ;
+
+# ---------- 2023 ----------
+2023-12-09 ; ; Décembre en fête ; Aigle/VD ;
+2023-12-03 ; ; Marché de Noël ; St-Maurice/VS ;
+2023-11-18 ; ; Caves ouvertes ; Chardonne/VD ;
+2023-11-04 ; ; Lutrin d'Or ; Delémont/JU ;
+2023-10-29 ; ; Tournage clip vidéo ; Martigny/VS ;
+2023-10-28 ; ; Championnats du monde de la raclette ; Morgins/VS ;
+2023-10-05 ; ; Congrès scientifique ; Crans-Montana/VS ;
+2023-09-16 ; ; Inauguration ; Massongex/VS ;
+2023-09-02 ; ; Festi'Grape ; Perroy/VD ; https://www.festigrape.ch/
+2023-08-26 ; ; Abbaye de la Harpe ; Rolle/VD ; https://abbayedelaharpe.ch/
+2023-08-25 ; ; Abbaye de la Harpe ; Rolle/VD ; https://abbayedelaharpe.ch/
+2023-08-19 ; ; Fartisana ; Monthey/VS ;
+2023-08-12 ; ; Fête au village ; Bovernier/VS ;
+2023-08-01 ; ; Fête Nationale ; Perroy/VD ;
+2023-07-29 ; ; Animation sur les quais ; Ouchy/VD ;
+2023-07-14 ; ; Nuances Pop ; St-Maurice/VS ; http://www.nuancespop.ch/site/vendredi-14-juillet-2023/
+2023-07-08 ; ; Centenaire ; Semsales/FR ; https://www.semsales2020.ch/
+2023-06-24 ; ; Événement privé ; Veysonnaz/VS ;
+2023-06-23 ; ; Abbaye ; Aubonne/VD ; https://www.abbayeaubonne.ch/
+2023-06-14 ; ; Événement privé ; Sion/VS ;
+2023-05-20 ; ; Fête cantonale des musiques ; Gimel/VD ; https://www.cantonale2023.ch/
+2023-05-19 ; ; Fête cantonale des musiques ; Gimel/VD ; https://www.cantonale2023.ch/
+
+# ---------- 2022 ----------
+2022-12-17 ; ; Marché de Noël ; Monthey/VS ; https://www.montheytourisme.ch/noel/
+2022-12-10 ; ; Trail des Châteaux ; Sion/VS ; https://www.traildeschateaux.ch/
+2022-12-09 ; ; Marché de Noël ; Sion/VS ; https://mdnsion.ch/
+2022-12-03 ; ; Marché de Noël ; Troistorrents/VS ;
+2022-11-26 ; ; Repas de soutien - Hôpital Galagala ; Fully/VS ;
+2022-10-29 ; ; Fête des Vieux Costumes ; Champéry/VS ;
+2022-10-28 ; ; Comptoir gruyérien ; Bulle/FR ;
+2022-10-01 ; ; Vertic'Alp ; Reppaz/VS ;
+2022-09-16 ; ; Soirée privée ; ;
+2022-09-03 ; ; Marché ; Chernex/VD ;
+2022-09-02 ; ; Swisspeaks ; Le Bouveret/VS ;
+2022-08-28 ; ; Au quai? OK! ; La-Tour-de-Peilz/VD ; http://www.au-quai-ok.ch/
+2022-08-28 ; ; Au quai? OK! ; Montreux/VD ; http://www.au-quai-ok.ch/
+2022-08-20 ; ; Sound on Street Festival ; Brig/VS ;
+2022-08-14 ; ; Abbaye ; Perroy/VD ;
+2022-08-06 ; ; Tour des Stations ; Vercorin/VS ; https://tourdesstations.ch/
+2022-07-24 ; ; Marché artisanal ; Champex-Lac/VS ;
+2022-07-17 ; ; Fête de l'Abricot ; Saxon/VS ;
+2022-07-16 ; ; Marché artisanal ; Vissoie/VS ;
+2022-06-21 ; ; Fête de la Musique ; Crissier/VD ; https://www.fanfare-crissier.ch/
+2022-06-17 ; ; Souper de soutien - Lion's Club Chablais ; Monthey/VS ;
+2022-06-02 ; ; Cérémonie de la pose du sapin ; Sion/VS ;
+2022-05-28 ; ; Festival des musiques du Bas-Valais ; Dorénaz/VS ;
+2022-04-09 ; ; Événement privé ; ;
+2022-02-26 ; ; Coupe du Monde de ski alpin ; Crans-Montana/VS ;
+
+# ---------- 2021 ----------
+2021-12-19 ; ; Marché de Noël ; Sion/VS ;
+2021-11-06 ; ; Foire de Brent ; Brent/VD ;
+2021-10-09 ; ; Marché d'automne ; St-Triphon/VD ;
+2021-09-26 ; ; 125 ans du TCS Suisse ; Vevey/VD ;
+2021-09-25 ; ; Fête de Masseras ; Nax/VS ;
+2021-08-28 ; ; Fête des Jeunesses ; Mont-sur-Rolle/VD ;
+2021-08-22 ; ; Dolce Riviera ; Vevey/VD ;
+2021-08-22 ; ; Concerts sur les quais ; Le Bouveret/VS ;
+2021-08-12 ; ; Concert au Lac Grenon - Chez Gianni ; Crans-Montana/VS ;
+2021-07-25 ; ; Marché artisanal ; Champex-Lac/VS ;
+2021-07-23 ; ; Nuances Pop ; St-Maurice/VS ;
+2021-07-18 ; ; Concert sur les quais ; Le Bouveret/VS ;
+2021-07-02 ; ; Fête des Couleurs ; Aigle/VD ;
+2021-06-26 ; ; Marché franco-suisse ; St-Gingolph/VS ;
+2021-06-18 ; ; Fête de la Musique ; Crissier/VD ;
+2021-06-05 ; ; Grand marché estival ; St-Triphon/VD ;
+2021-05-08 ; ; Giron de la Côte (Annulé - Covid'19 World Tour) ; Nyon/VD ;
+
+# ---------- 2020 ----------
+2020-10-17 ; ; Foire d'automne (Annulé - Covid'19 World Tour) ; Romainmôtier/VD ;
+2020-10-02 ; ; Fête au village (Annulé - Covid'19 World Tour) ; Noville/VD ;
+2020-09-26 ; 2020-09-27 ; Championnats du monde de cyclisme (Annulé - Covid'19 World Tour) ; Martigny/VS ;
+2020-09-19 ; ; Fête au village (Annulé - Covid'19 World Tour) ; Tavel (Montreux)/VD ;
+2020-08-30 ; ; Omega European Masters (Annulé - Covid'19 World Tour) ; Crans-Montana/VS ;
+2020-08-22 ; ; Fête de Jeunesse ; Mont-sur-Rolle/VD ;
+2020-08-06 ; ; Concerts sur les quais ; Le Bouveret/VS ;
+2020-07-31 ; ; Festival Nouvelle Vague ; St-Maurice/VS ;
+2020-07-29 ; ; Dolce Riviera - Concerts au bord du Lac ; Vevey/VD ;
+2020-07-26 ; ; Marché Artisanal (Annulé - Covid'19 World Tour) ; Champex-Lac/VS ;
+2020-07-24 ; ; Nuances Pop (Annulé - Covid'19 World Tour) ; St-Maurice/VS ;
+2020-07-18 ; ; Dolce Riviera ; Vevey/VD ;
+2020-07-18 ; ; Fête des Couleurs (Annulé - Covid'19 World Tour) ; Aigle/VD ;
+2020-07-04 ; ; Fête de la Musique (Annulé - Covid'19 World Tour) ; Crissier/VD ;
+2020-06-21 ; ; Fête de la Musique (Annulé - Covid'19 World Tour) ; Crissier/VD ;
+2020-05-09 ; ; Giron de la côte Ouest (Annulé - Covid'19 World Tour) ; Prangins/VD ;
+2020-05-02 ; ; Rassemblement de fanfares (Annulé - Covid'19 World Tour) ; Bourg-St-Pierre/VS ;
+2020-04-24 ; ; Souper Raiffeisen (Annulé - Covid'19 World Tour) ; Val d'Illiez/VS ;
+2020-01-18 ; ; Petit Nouvel-an ; Perroy/VD ;
+2020-01-11 ; ; Concours de tambours ; Juriens/VD ;
+
+# ---------- 2019 ----------
+2019-01-16 ; ; Oh! Festival ; Martigny / Le Châble ;
+2019-04-20 ; ; Animations à « La Marmotte » ; Zinal ;
+2019-05-11 ; ; Inauguration Via Rhôna ; St-Gingolph ;
+2019-06-15 ; ; Kiosque à musiques / Giron du district d'Aigle ; Villars ;
+2019-07-05 ; ; Le bonheur est dans le bourg ; Martigny-Bourg ;
+2019-07-12 ; ; Private Party ; Troistorrents ;
+2019-07-20 ; ; IAM Champex Challenge ; Champex-Lac ;
+2019-08-24 ; ; Sound on Street Festival ; Brig ;
+2019-08-31 ; ; Abbaye de la Harpe ; Rolle ;
+2019-09-01 ; ; Omega Master ; Crans ;
+2019-09-21 ; ; Journée des 5 villages ; Collombey ;
+2019-10-04 ; ; Inauguration Raiffeisen ; Monthey ;
+2019-10-12 ; ; Fête de la Châtaigne ; St-Gingolph ;
+2019-10-13 ; ; Fête de la Châtaigne ; Fully ;
+2019-11-02 ; ; Ass. des délégués SCMV ; Gland/VD ;
+2019-11-09 ; ; Souper de soutien ; Gryon ;
+2019-12-19 ; ; Super Noël ; Monthey ;
+
+# ---------- 2018 ----------
+2018-02-09 ; ; CarnaVionn' ; Vionnaz ;
+2018-03-18 ; ; Derby du Ski-Club Arpitettaz ; Nendaz / Siviez ;
+2018-05-05 ; ; La Grange Festival ; Martigny ;
+2018-05-26 ; ; Fête des musiques du Bas-Valais ; Muraz ;
+2018-06-11 ; ; Morges-sous-Rire 2018 - Direct sur RTS 2 ; Morges ;
+2018-07-27 ; ; Je dis « Jazzy » ; Martigny-Bourg ;
+2018-07-28 ; ; Fête au Village ; Val d'Illiez ;
+2018-08-25 ; ; Marché franco-suisse ; St-Gingolph ;
+2018-09-09 ; ; Omega Open ; Crans-Montana ;
+2018-10-25 ; 2018-10-26 ; Soirées d'inauguration RénoEntremont ; Orsières ;
+2018-11-17 ; 2018-11-18 ; St-Martin ; Porrentruy ;
+
+# ---------- 2017 ----------
+2017-05-05 ; ; Souper Raiffeisen ; Val d'Illiez ;
+2017-06-03 ; ; Giron ; Troistorrents ;
+2017-06-06 ; ; HES-SO ; Sierre ;
+2017-06-16 ; ; Concerts d'été ; Villeneuve ;
+2017-08-17 ; ; Concerts d'été ; Crans-Montana ;
+2017-09-03 ; ; Festival Terre des Hommes ; Massongex ;
+2017-09-10 ; ; Omega Open de Golf ; Crans-Montana ;
+2017-09-23 ; ; Désalpe ; Charmey ;
+2017-11-18 ; ; ; St-Martin (FR) ;
+2017-12-07 ; ; Association « Les Anges d'Angeline » ; Martigny ;
+2017-12-16 ; ; The Beginning ; Nendaz ;
+2017-12-22 ; ; Souper d'entreprise CIMO ; Monthey - Théâtre du Crochetan ;
+2017-12-23 ; ; Marché de Noël ; Monthey ;
+
+# ---------- 2016 ----------
+2016-05-26 ; ; Peter's Pub ; Saint-Maurice ;
+2016-07-19 ; ; ; Monthey ;
+2016-07-20 ; ; Tour de France ; Martigny ;
+2016-08-20 ; ; Broc'N'Pub ; Champex-Lac ;
+2016-09-10 ; ; Meuh Day ; Orsières ;
+2016-09-17 ; ; Rallye des Jeunesses ; Chapelle (FR) ;
+2016-12-17 ; ; Marché de Noël ; Monthey ;
