@@ -60,6 +60,18 @@
   .sticker { left: auto; right: -28px; bottom: auto; top: -34px; width: 104px; }
 }
 
+/* ---------- Variante : photo plein cadre ---------- */
+.hero { min-height: min(100svh - 118px, 860px); display: flex; flex-direction: column; justify-content: flex-end; }
+.hero .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; object-position: 50% 55%;
+            filter: blur(3px) brightness(.45) saturate(.9); transform: scale(1.02); }
+.hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,0) 100%), linear-gradient(0deg, rgba(0,0,0,.7) 0%, transparent 35%); pointer-events: none; }
+.hero .wrap, .hero .quake { position: relative; z-index: 1; }
+.hero .wrap { width: 100%; grid-template-columns: 1fr; padding-top: clamp(56px, 8vw, 110px); }
+.hero h1 { font-size: clamp(4rem, 10vw, 8.25rem); }
+.hero .sticker { left: auto; top: auto; right: clamp(16px, 6vw, 96px); bottom: clamp(120px, 13vw, 170px); width: clamp(110px, 13vw, 170px); z-index: 2; }
+.hero h1, .hero .tag { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
+@media (max-width: 860px) { .hero .sticker { top: 24px; bottom: auto; right: 16px; width: 96px; } }
+
 /* ---------- Prochaine date ---------- */
 .next { background: var(--jaune); color: var(--noir); }
 .next .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px clamp(24px, 4vw, 56px); align-items: center; padding-top: clamp(36px, 5vw, 56px); padding-bottom: clamp(36px, 5vw, 56px); }
@@ -218,6 +230,7 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero" aria-labelledby="titre">
+    <img class="bg" src="assets/shooting/groupe-hangar.jpg" srcset="assets/shooting/groupe-hangar-petit.jpg 900w, assets/shooting/groupe-hangar.jpg 2000w" sizes="100vw" alt="" fetchpriority="high">
     <div class="wrap">
       <div>
         <p class="kicker">Street band · Valais</p>
@@ -227,21 +240,6 @@
           <a class="btn btn-jaune" href="#sons"><span class="ico" aria-hidden="true"></span>Écouter</a>
           <a class="btn btn-blanc" href="contact/">Nous booker</a>
         </p>
-      </div>
-      <div class="polar">
-        <span class="tape" aria-hidden="true"></span>
-        <figure>
-          <img src="assets/galerie/tessin-cortege.jpg" srcset="assets/galerie/tessin-cortege-petit.jpg 800w, assets/galerie/tessin-cortege.jpg 1800w" sizes="(max-width: 860px) 78vw, 440px" alt="LookSeeGo en cortège dans une rue de Bellinzona, le panneau du logo en tête" width="1800" height="1200">
-          <figcaption>Bellinzona, été 2026</figcaption>
-        </figure>
-        <div class="sticker" aria-hidden="true">
-          <svg viewBox="0 0 120 120">
-            <defs><path id="cercle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-            <circle class="disc" cx="60" cy="60" r="59"/>
-            <text><textPath href="#cercle" textLength="274" lengthAdjust="spacingAndGlyphs">Personne aux abris ! · Groove sismique en cours ·</textPath></text>
-          </svg>
-          <div class="mid"><svg viewBox="0 0 251.6 279.8" focusable="false"><use href="assets/logo.svg#logo"/></svg></div>
-        </div>
       </div>
     </div>
     <svg class="quake" id="quake" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
