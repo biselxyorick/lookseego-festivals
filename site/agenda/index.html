@@ -67,6 +67,23 @@
   .upcoming li { grid-template-columns: 76px 1fr; gap: 14px; }
 }
 
+/* Compteur à rouleaux */
+.counter { margin-top: clamp(28px, 4vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(16px, 3vw, 28px); }
+.reels { display: inline-flex; gap: 6px; background: var(--noir); padding: 10px; border: 3px solid var(--noir); box-shadow: 8px 8px 0 var(--jaune); }
+.reel { --h: clamp(3.6rem, 10vw, 6.5rem); position: relative; width: calc(var(--h) * .66); height: var(--h); overflow: hidden;
+        background: linear-gradient(#1b1b1b, #2c2c2c 50%, #1b1b1b); color: var(--jaune);
+        font-size: calc(var(--h) * .78); font-weight: 800; font-variant-numeric: tabular-nums; text-align: center; }
+.reel::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+        background: linear-gradient(rgba(0,0,0,.65), transparent 26%, transparent 74%, rgba(0,0,0,.65)); }
+.reel::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; z-index: 3; background: rgba(0,0,0,.55); }
+.reel.lead0 { color: #6b6b5c; }
+.strip { display: block; will-change: transform; transform: translateY(0); }
+.strip span { display: block; height: var(--h); line-height: var(--h); }
+.counter-label { line-height: 1.1; }
+.counter-label b { display: block; font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; text-transform: uppercase; color: var(--noir); }
+.counter-label span { color: var(--gris); font-size: 1.0625rem; }
+@media (max-width: 520px) { .reels { box-shadow: 5px 5px 0 var(--jaune); } }
+
 /* Carte des lieux */
 .map-wrap { margin-top: 32px; position: relative; }
 #carte { height: clamp(420px, 60vh, 620px); background: var(--gris-clair); border: 3px solid var(--noir); }
@@ -143,6 +160,10 @@
     <div class="wrap">
       <h1><span class="marker">L'agenda</span></h1>
       <p class="lead">Où et quand la prochaine secousse va frapper. Les dates passées rejoignent toutes seules nos souvenirs, plus bas.</p>
+      <div class="counter" id="compteur" hidden>
+        <div class="reels" id="reels" role="img" aria-label=""></div>
+        <p class="counter-label"><b>concerts</b><span id="compteur-depuis">depuis 2016</span></p>
+      </div>
     </div>
   </section>
 
@@ -270,6 +291,41 @@
     }).join("");
   }
 
+  /* Compteur à rouleaux : les chiffres tournent puis s'arrêtent sur le total */
+  function counter(list) {
+    var played = list.filter(function (e) { return (e.end || e.start) < today && !/annulé/i.test(e.ev); });
+    if (!played.length) return;
+    var total = played.length;
+    var first = played.reduce(function (m, e) { return e.start < m ? e.start : m; }, "9999").slice(0, 4);
+    var digits = String(total); while (digits.length < 4) digits = "0" + digits;
+    var box = document.getElementById("reels");
+    box.setAttribute("aria-label", total + " concerts depuis " + first);
+    document.getElementById("compteur-depuis").textContent = "depuis " + first;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var n = digits.length, seenNonZero = false;
+    box.innerHTML = digits.split("").map(function (d, i) {
+      if (d !== "0") seenNonZero = true;
+      var turns = 2 + (n - 1 - i) * 2 + i;          // chaque rouleau fait plusieurs tours, durées décalées
+      var cells = ""; for (var k = 0; k <= turns * 10 + +d; k++) cells += "<span>" + (k % 10) + "</span>";
+      return '<span class="reel' + (!seenNonZero && i < n - 1 ? " lead0" : "") + '" aria-hidden="true"><span class="strip" data-stop="' + (turns * 10 + +d) + '" data-i="' + i + '">' + cells + "</span></span>";
+    }).join("");
+    document.getElementById("compteur").hidden = false;
+    var strips = box.querySelectorAll(".strip");
+    function spin() {
+      Array.prototype.forEach.call(strips, function (st) {
+        var stop = +st.getAttribute("data-stop"), i = +st.getAttribute("data-i");
+        st.style.transition = reduce ? "none" : "transform " + (1.6 + i * 0.55) + "s cubic-bezier(.12,.82,.28,1.03)";
+        st.style.transform = "translateY(calc(var(--h) * -" + stop + "))";
+      });
+    }
+    if (reduce) { spin(); return; }
+    var go = function () { requestAnimationFrame(function () { requestAnimationFrame(spin); }); };
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); setTimeout(go, 250); } }, { threshold: 0.6 });
+      io.observe(box);
+    } else go();
+  }
+
   function parsePlaces(txt) {
     var idx = {};
     txt.split(/\r?\n/).forEach(function (l) {
@@ -335,6 +391,7 @@
     .then(function (t) {
       var list = parse(t[0]);
       render(list);
+      try { counter(list); } catch (err) {}
       try { drawMap(list, parsePlaces(t[1])); } catch (err) { document.getElementById("carte").style.display = "none"; }
     })
     .catch(function () {
