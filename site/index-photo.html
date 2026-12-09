@@ -63,15 +63,15 @@
 
 /* ---------- Variante : photo plein cadre ---------- */
 .hero { min-height: min(100svh - 118px, 860px); display: flex; flex-direction: column; justify-content: flex-end; }
-.hero .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; object-position: 50% 45%;
+.hero .bg { position: absolute; inset: -24px; width: calc(100% + 48px); height: calc(100% + 48px); object-fit: cover; object-position: 50% 55%;
             filter: blur(3px) brightness(.45) saturate(.9); transform: scale(1.02); }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,0) 100%), linear-gradient(0deg, rgba(0,0,0,.7) 0%, transparent 35%); pointer-events: none; }
 .hero .wrap, .hero .quake { position: relative; z-index: 1; }
 .hero .wrap { width: 100%; grid-template-columns: 1fr; padding-top: clamp(56px, 8vw, 110px); }
 .hero h1 { font-size: clamp(4rem, 10vw, 8.25rem); }
-.hero .sticker { left: auto; bottom: auto; right: clamp(16px, 6vw, 96px); top: clamp(40px, 9vw, 120px); width: clamp(110px, 13vw, 170px); z-index: 2; }
+.hero .sticker { left: auto; top: auto; right: clamp(16px, 6vw, 96px); bottom: clamp(120px, 13vw, 170px); width: clamp(110px, 13vw, 170px); z-index: 2; }
 .hero h1, .hero .tag { text-shadow: 0 2px 24px rgba(0,0,0,.35); }
-@media (max-width: 860px) { .hero .sticker { top: 24px; right: 16px; width: 96px; } }
+@media (max-width: 860px) { .hero .sticker { top: 24px; bottom: auto; right: 16px; width: 96px; } }
 
 /* ---------- Prochaine date ---------- */
 .next { background: var(--jaune); color: var(--noir); }
@@ -231,7 +231,7 @@
 
   <!-- ===== Hero ===== -->
   <section class="hero" aria-labelledby="titre">
-    <img class="bg" src="assets/groupe/vue-du-dessus.jpg" srcset="assets/groupe/vue-du-dessus-petit.jpg 800w, assets/groupe/vue-du-dessus.jpg 1800w" sizes="100vw" alt="" fetchpriority="high">
+    <img class="bg" src="assets/shooting/groupe-hangar.jpg" srcset="assets/shooting/groupe-hangar-petit.jpg 900w, assets/shooting/groupe-hangar.jpg 2000w" sizes="100vw" alt="" fetchpriority="high">
     <div class="sticker" aria-hidden="true">
           <svg viewBox="0 0 120 120">
             <defs><path id="cercle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
@@ -312,7 +312,7 @@
       <h2 id="t-tiles">Entrez dans la Look See Team</h2>
       <ul>
         <li><a href="lookseequoi/"><img src="assets/groupe/vue-du-dessus-petit.jpg" alt="" loading="lazy" style="object-position: 50% 50%"><span class="cap"><b>LookSeeQuoi?<small>Qu'est-ce qu'on est</small></b><span aria-hidden="true">→</span></span></a></li>
-        <li><a href="les-zikos/"><img src="assets/zikos/joseph.jpg" alt="" loading="lazy"><span class="cap"><b>Les Zikos?<small>Qui on est</small></b><span aria-hidden="true">→</span></span></a></li>
+        <li><a href="les-zikos/"><img src="assets/shooting/saxophonistes-petit.jpg" alt="" loading="lazy" style="object-position: 50% 18%"><span class="cap"><b>Les Zikos?<small>Qui on est</small></b><span aria-hidden="true">→</span></span></a></li>
         <li><a href="agenda/"><img src="assets/galerie/tessin-bellinzona-petit.jpg" alt="" loading="lazy" style="object-position: 45% 50%"><span class="cap"><b>L'agenda<small>Où on joue</small></b><span aria-hidden="true">→</span></span></a></li>
         <li><a href="en-images/"><img src="assets/groupe/verriere-petit.jpg" alt="" loading="lazy" style="object-position: 52% 50%"><span class="cap"><b>En images<small>#LookSeePorn</small></b><span aria-hidden="true">→</span></span></a></li>
       </ul>
