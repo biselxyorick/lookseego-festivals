@@ -93,7 +93,6 @@
 .stats li:first-child { border-left: 0; padding-left: 0; }
 .stats b { display: block; font-size: clamp(2.5rem, 5.6vw, 4.25rem); font-weight: 900; color: var(--noir); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stats span { display: block; margin-top: 8px; color: var(--gris); font-weight: 500; line-height: 1.3; }
-.stats li:last-child b { background: linear-gradient(transparent 62%, var(--jaune) 62%, var(--jaune) 92%, transparent 92%); display: inline; }
 @media (max-width: 760px) {
   .stats ul { grid-template-columns: 1fr 1fr; }
   .stats li { border-left: 0; padding-left: 0; border-top: 1px solid var(--gris-clair); }
@@ -264,8 +263,8 @@
       <ul>
         <li><b data-count="concerts">–</b><span>concerts depuis <span id="depuis" style="display:inline;margin:0;color:inherit">2016</span></span></li>
         <li><b data-count="lieux">–</b><span>lieux secoués, du Léman au Tessin</span></li>
-        <li><b>10</b><span>musiciens. Des beaux, des moins beaux, des jeunes, des moins jeunes, mais que des forts.</span></li>
-        <li><b>10'000</b><span>sur l'échelle du groove. Personne aux abris&nbsp;!</span></li>
+        <li><b>10</b><span>musiciennes et musiciens. Des beaux, des moins beaux, des jeunes, des moins jeunes, mais que des forts.</span></li>
+        <li><b>10</b><span>ans de feel-good music</span></li>
       </ul>
     </div>
   </section>
@@ -287,7 +286,7 @@
     <div class="wrap">
       <div>
         <h2 id="t-teaser"><span class="marker">Deux minutes</span> pour comprendre</h2>
-        <p>Le teaser 2024 : cuivres, caisses claires et une foule qui ne tient plus en place. Montez le volume.</p>
+        <p>Un tout petit extrait de ce qu'est Look See Go. Un grain de sable au milieu du désert. Un cervelas dans une halle des fêtes.</p>
       </div>
       <div class="vid" id="vid">
         <button type="button" aria-label="Lire le teaser 2024 de LookSeeGo (vidéo YouTube)">
@@ -302,10 +301,10 @@
   <!-- ===== Tuiles ===== -->
   <section class="tiles" aria-labelledby="t-tiles">
     <div class="wrap">
-      <h2 id="t-tiles">Entrez dans la fanfare</h2>
+      <h2 id="t-tiles">Entrez dans la Look See Team</h2>
       <ul>
-        <li><a href="lookseequoi/"><img src="assets/groupe/vue-du-dessus-petit.jpg" alt="" loading="lazy" style="object-position: 50% 50%"><span class="cap"><b>LookSeeQuoi?<small>Qui on est</small></b><span aria-hidden="true">→</span></span></a></li>
-        <li><a href="les-zikos/"><img src="assets/zikos/victor.jpg" alt="" loading="lazy"><span class="cap"><b>Les Zikos<small>Dix têtes, dix bios</small></b><span aria-hidden="true">→</span></span></a></li>
+        <li><a href="lookseequoi/"><img src="assets/groupe/vue-du-dessus-petit.jpg" alt="" loading="lazy" style="object-position: 50% 50%"><span class="cap"><b>LookSeeQuoi?<small>Qu'est-ce qu'on est</small></b><span aria-hidden="true">→</span></span></a></li>
+        <li><a href="les-zikos/"><img src="assets/zikos/joseph.jpg" alt="" loading="lazy"><span class="cap"><b>Les Zikos?<small>Qui on est</small></b><span aria-hidden="true">→</span></span></a></li>
         <li><a href="agenda/"><img src="assets/galerie/tessin-bellinzona-petit.jpg" alt="" loading="lazy" style="object-position: 45% 50%"><span class="cap"><b>L'agenda<small>Où on joue</small></b><span aria-hidden="true">→</span></span></a></li>
         <li><a href="en-images/"><img src="assets/groupe/verriere-petit.jpg" alt="" loading="lazy" style="object-position: 52% 50%"><span class="cap"><b>En images<small>#LookSeePorn</small></b><span aria-hidden="true">→</span></span></a></li>
       </ul>
@@ -316,7 +315,7 @@
   <section class="band-yellow" aria-labelledby="cta">
     <div class="wrap">
       <h2 id="cta">Une rue, une fête, un festival à secouer&nbsp;?</h2>
-      <p class="lead">Mariages, cortèges, scènes de festival : on amène le groove, vous amenez le public.</p>
+      <p class="lead">Que ce soit sur scène ou dans la rue. On amène le groove, vous amenez le public.</p>
       <p style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 12px;">
         <a class="btn btn-main" href="contact/">Booker la LookSeeTeam</a>
         <a class="btn btn-ghost" href="festivals/">Vous êtes un festival&nbsp;?</a>
@@ -386,9 +385,7 @@
     var title = esc(n.ev || "Concert");
     if (n.url) title = '<a href="' + esc(n.url) + '" rel="noopener" target="_blank">' + title + "</a>";
     var j = days(today, n.start), cd;
-    if (j <= 0) cd = "<b>Ce soir</b><span>on joue !</span>";
-    else if (j === 1) cd = "<b>Demain</b><span>on y est presque</span>";
-    else cd = "<b>J-" + j + "</b><span>dans " + j + " jours</span>";
+    cd = j <= 0 ? "<b>Aujourd'hui</b>" : "<b>J-" + j + "</b>";   // le jour même la date reste affichée ; elle passe à la suivante le lendemain
     box.innerHTML = lbl +
       '<p class="day"><b>' + dd + "</b><span>" + mo + "</span></p>" +
       '<div class="what"><p class="ev">' + title + '</p><p class="pl">' + esc(n.pl) + "</p>" + (n.info ? '<p class="inf">' + esc(n.info) + "</p>" : "") + "</div>" +
@@ -444,7 +441,7 @@
     var p = PEAKS[t.id] || [];
     var bars = p.map(function (v) { return '<i style="height:' + Math.max(6, Math.round(6 + v * 94)) + '%"></i>'; }).join("");
     return '<div class="track" data-i="' + i + '"><button class="play" type="button" aria-label="Écouter ' + esc(t.titre) + '"><i></i></button>' +
-      '<p class="tt">' + esc(t.titre) + '<small>Studio · LookSeeGo</small></p>' +
+      '<p class="tt">' + esc(t.titre) + '</p>' +
       '<div class="wave" role="slider" tabindex="0" aria-label="Position dans ' + esc(t.titre) + '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">' + bars + "</div>" +
       '<p class="time"><span class="c">0:00</span> / ' + t.duree + "</p></div>";
   }).join("");
