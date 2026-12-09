@@ -17,9 +17,9 @@
 .so-hero .lead { max-width: 46ch; }
 .so-intro { display: grid; grid-template-columns: minmax(0, 46ch) auto; gap: clamp(20px, 5vw, 72px); align-items: center; }
 .berry { margin: 0; text-align: center; }
-.berry svg { display: block; width: clamp(110px, 14vw, 190px); height: auto; margin: 0 auto; transform: rotate(-8deg); }
+.berry img { display: block; width: clamp(96px, 11vw, 150px); height: auto; margin: 0 auto; transform: rotate(-10deg); filter: drop-shadow(0 14px 10px rgba(0,0,0,.18)); }
 .berry figcaption { margin-top: 8px; font-size: .8125rem; font-style: italic; color: var(--gris); }
-@media (max-width: 640px) { .so-intro { grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .berry svg { width: 84px; } .berry figcaption { font-size: .75rem; } }
+@media (max-width: 640px) { .so-intro { grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .berry img { width: 76px; } .berry figcaption { font-size: .75rem; } }
 .so-dark { background: var(--noir-doux); color: #fff; padding: clamp(56px, 8vw, 104px) 0; }
 .so-block + .so-block { margin-top: clamp(64px, 9vw, 112px); }
 .so-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(24px, 5vw, 64px); align-items: end; margin-bottom: clamp(24px, 3.5vw, 40px); }
@@ -85,31 +85,7 @@
       <div class="so-intro">
         <p class="lead">La LookSeeTeam mélange tellement de genres qu'avec l'aperçu ci-dessous, c'est un peu comme si vous goûtiez une seule myrtille dans un buffet de mariage. Ça donne un aperçu, mais on a hâte d'aller taper dans le reste.</p>
         <figure class="berry">
-          <svg viewBox="0 0 200 210" role="img" aria-label="Une myrtille, seule">
-            <defs>
-              <radialGradient id="baie" cx="38%" cy="34%" r="70%">
-                <stop offset="0" stop-color="#7C86C9"/>
-                <stop offset=".35" stop-color="#3E4794"/>
-                <stop offset=".8" stop-color="#232861"/>
-                <stop offset="1" stop-color="#171A42"/>
-              </radialGradient>
-              <radialGradient id="pruine" cx="50%" cy="50%" r="50%">
-                <stop offset="0" stop-color="#C9D2F2" stop-opacity=".55"/>
-                <stop offset="1" stop-color="#C9D2F2" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-            <ellipse cx="102" cy="196" rx="62" ry="9" fill="#000" opacity=".12"/>
-            <circle cx="100" cy="112" r="80" fill="url(#baie)"/>
-            <ellipse cx="72" cy="80" rx="36" ry="24" fill="url(#pruine)" transform="rotate(-25 72 80)"/>
-            <ellipse cx="128" cy="150" rx="40" ry="20" fill="url(#pruine)" opacity=".35" transform="rotate(-20 128 150)"/>
-            <g transform="translate(104 44)">
-              <path d="M0 -14 L5 -4 L16 -6 L8 3 L13 13 L1 8 L-9 15 L-6 4 L-16 -3 L-5 -4 Z" fill="#1A1D45" stroke="#12142F" stroke-width="2" stroke-linejoin="round"/>
-              <circle r="5" fill="#0E1029"/>
-            </g>
-            <path d="M108 40 C112 22 122 12 136 6" fill="none" stroke="#5B4A2E" stroke-width="4" stroke-linecap="round"/>
-            <path d="M134 8 C150 -2 176 2 184 14 C168 26 146 24 134 8 Z" fill="#6DAA3C"/>
-            <path d="M136 9 C152 8 168 11 182 14" fill="none" stroke="#4E8A2A" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+          <img src="../assets/myrtille.png" alt="Une myrtille, seule" width="142" height="148">
           <figcaption>Fig. 1&nbsp;: l'aperçu</figcaption>
         </figure>
       </div>
