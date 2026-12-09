@@ -1,10 +1,12 @@
 # ============================================================
 #  AGENDA LOOKSEEGO : une ligne par date
 #
-#  Format :  date ; date de fin ; événement ; lieu ; lien
+#  Format :  date ; date de fin ; événement ; lieu ; lien ; infos
 #    - date : AAAA-MM-JJ (ex. 2027-01-01)
 #    - date de fin : seulement si l'événement dure plusieurs jours, sinon laisser vide
 #    - lien : facultatif
+#    - infos : facultatif, affiché sur la page d'accueil quand c'est la prochaine date
+#      (ex. Vendredi 18h15 · Salle des Congrès)
 #
 #  Exemple :
 #  2027-06-12 ; ; Fête de la Musique ; Sion/VS ; https://exemple.ch
@@ -15,7 +17,7 @@
 # ============================================================
 
 # ---------- 2027 ----------
-2027-01-01 ; ; Festival « Musique et Neige » ; Les Diablerets/VD ; https://www.musique-et-neige.ch/
+2027-01-01 ; ; Festival « Musique et Neige » ; Les Diablerets/VD ; https://www.musique-et-neige.ch/ ; Vendredi 18h15 · Salle des Congrès Claude Nicollier
 2027-02-10 ; ; Championnats du monde de ski alpin 2027 ; Crans-Montana/VS ; https://www.cransmontana2027.ch/
 2027-02-12 ; ; Championnats du monde de ski alpin 2027 ; Crans-Montana/VS ; https://www.cransmontana2027.ch/
 2027-03-12 ; ; Nuit des Musées - 10 ans ; Sion/VS ;
