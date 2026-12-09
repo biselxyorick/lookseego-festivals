@@ -42,11 +42,10 @@
 @media (max-width: 560px) { .fields { grid-template-columns: 1fr; } }
 .field label { display: block; font-weight: 700; color: var(--noir); margin-bottom: 6px; font-size: .9688rem; }
 .field label .req { color: var(--noir); background: var(--jaune); padding: 0 4px; margin-left: 4px; font-size: .8125rem; }
-.field input, .field select, .field textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--noir); background: #fff; border: 2px solid var(--noir); border-radius: 0; padding: 12px 14px; }
+.field input, .field textarea { width: 100%; font: inherit; font-size: 1.0625rem; color: var(--noir); background: #fff; border: 2px solid var(--noir); border-radius: 0; padding: 12px 14px; }
 .field textarea { min-height: 140px; resize: vertical; }
-.field select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--noir) 50%), linear-gradient(135deg, var(--noir) 50%, transparent 50%); background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 40px; }
-.field input:focus, .field select:focus, .field textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--jaune); }
-.field input:user-invalid, .field select:user-invalid { border-color: #B3261E; }
+.field input:focus, .field textarea:focus { outline: none; box-shadow: 5px 5px 0 var(--jaune); }
+.field input:user-invalid { border-color: #B3261E; }
 .form-foot { margin-top: 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
 .form-foot button { cursor: pointer; font-family: inherit; }
 .form-foot p { color: var(--gris); font-size: .9375rem; max-width: 34ch; }
@@ -141,17 +140,7 @@
           <div class="field"><label for="f-date">Date<span class="req" aria-hidden="true">*</span></label><input id="f-date" name="Date" type="date" required></div>
           <div class="field"><label for="f-heures">Horaires prévus</label><input id="f-heures" name="Horaires prévus" placeholder="Ex. 18h–20h, 2 passages"></div>
           <div class="field full"><label for="f-lieu">Lieu de la manifestation<span class="req" aria-hidden="true">*</span></label><input id="f-lieu" name="Lieu" placeholder="Ville, salle, festival…" required></div>
-          <div class="field full"><label for="f-type">Type de prestation</label>
-            <select id="f-type" name="Type de prestation">
-              <option value="">Choisir…</option>
-              <option>Déambulation / cortège</option>
-              <option>Concert fixe</option>
-              <option>Festival</option>
-              <option>Mariage / événement privé</option>
-              <option>Événement d'entreprise</option>
-              <option>Autre</option>
-            </select>
-          </div>
+          <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
           <div class="field full"><label for="f-msg">Votre message</label><textarea id="f-msg" name="Message" placeholder="Public attendu, durée, ambiance, questions…"></textarea></div>
         </div>
         <div class="form-foot">
