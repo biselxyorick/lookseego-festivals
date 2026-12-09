@@ -93,6 +93,7 @@
 .stats li:first-child { border-left: 0; padding-left: 0; }
 .stats b { display: block; font-size: clamp(2.5rem, 5.6vw, 4.25rem); font-weight: 900; color: var(--noir); line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
 .stats span { display: block; margin-top: 8px; color: var(--gris); font-weight: 500; line-height: 1.3; }
+.stats .joke { display: block; margin-top: 8px; font-size: .75rem; font-style: italic; font-weight: 400; line-height: 1.35; color: #8C918E; max-width: 24ch; }
 @media (max-width: 760px) {
   .stats ul { grid-template-columns: 1fr 1fr; }
   .stats li { border-left: 0; padding-left: 0; border-top: 1px solid var(--gris-clair); }
@@ -263,7 +264,7 @@
       <ul>
         <li><b data-count="concerts">–</b><span>concerts depuis <span id="depuis" style="display:inline;margin:0;color:inherit">2016</span></span></li>
         <li><b data-count="lieux">–</b><span>lieux secoués, du Léman au Tessin</span></li>
-        <li><b>10</b><span>musiciennes et musiciens. Des beaux, des moins beaux, des jeunes, des moins jeunes, mais que des forts.</span></li>
+        <li><b>10</b><span>musiciennes et musiciens<small class="joke">Des beaux, des moins beaux, des jeunes, des moins jeunes, mais que des forts.</small></span></li>
         <li><b>10</b><span>ans de feel-good music</span></li>
       </ul>
     </div>
