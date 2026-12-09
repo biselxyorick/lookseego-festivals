@@ -90,3 +90,23 @@ h3 { font-weight: 800; color: var(--noir); }
   html { scroll-behavior: auto; }
   .btn, .nav a { transition: none; }
 }
+
+/* ---------- Bandeau télégramme ---------- */
+.telex {
+  background: var(--noir); color: var(--jaune); overflow: hidden; white-space: nowrap;
+  font-weight: 600; font-size: 1rem; letter-spacing: .06em; padding: 11px 0;
+  border-top: 1px solid var(--trait-sombre);
+}
+.telex-track { display: inline-flex; animation: lsg-telex 40s linear infinite; }
+.telex-track span { padding-right: 2.5rem; }
+@keyframes lsg-telex { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .telex-track { animation: none; } }
+
+/* ---------- Flèche retour en haut ---------- */
+.to-top {
+  display: inline-grid; place-items: center; width: 44px; height: 44px; margin-top: 24px;
+  background: var(--noir); color: var(--jaune); transition: background-color .2s, color .2s;
+}
+.to-top svg { width: 28px; height: 28px; fill: currentColor; }
+.to-top:hover { background: var(--jaune); color: var(--noir); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

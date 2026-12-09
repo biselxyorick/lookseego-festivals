@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LookSeeQuoi? · LookSeeGo Street Band</title>
+<meta name="description" content="LookSeeGo, street band survolté du Valais : dix musiciens, un répertoire qui ne laisse aucun répit et un public qui finit toujours dans le spectacle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ---------- Page LookSeeQuoi? ---------- */
+
+/* Héros : la photo des chaussettes, le titre posé sur le sol gris */
+.lsq-hero { position: relative; background: #DCDDDC; }
+.lsq-hero img { width: 100%; aspect-ratio: 2000 / 830; object-fit: cover; object-position: top; }
+.lsq-hero .over { position: absolute; inset: auto 0 0 0; padding-bottom: clamp(24px, 5vw, 64px); }
+.lsq-hero h1 { font-size: clamp(3rem, 10vw, 8.5rem); }
+.lsq-hero .tagline { font-size: clamp(1.125rem, 2vw, 1.5rem); font-weight: 500; color: var(--noir); max-width: 40ch; margin-top: .8rem; }
+@media (max-width: 700px) {
+  .lsq-hero img { aspect-ratio: auto; }
+  .lsq-hero .over { position: static; padding: 28px 0 40px; background: var(--fond); }
+}
+
+/* Texte de présentation */
+.lsq-intro { padding: clamp(64px, 10vw, 120px) 0 0; }
+.lsq-intro .statement {
+  font-size: clamp(1.75rem, 3.6vw, 2.75rem); font-weight: 800; color: var(--noir);
+  line-height: 1.15; max-width: 24ch;
+}
+.lsq-intro .cols { display: grid; grid-template-columns: 1fr; gap: 24px 64px; margin-top: 40px; }
+@media (min-width: 860px) { .lsq-intro .cols { grid-template-columns: 1fr 1fr; } }
+.lsq-intro .cols p { max-width: 60ch; }
+.lsq-intro strong { font-weight: 700; color: var(--noir); background: linear-gradient(transparent 60%, var(--jaune) 60%, var(--jaune) 92%, transparent 92%); }
+
+/* Grande photo */
+.lsq-photo { margin-top: clamp(64px, 10vw, 112px); }
+.lsq-photo img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.lsq-photo figcaption { font-size: .9375rem; color: var(--gris); margin-top: 10px; }
+
+/* Le nom : fiche de dictionnaire */
+.lsq-name { padding: clamp(64px, 10vw, 112px) 0 0; }
+.dico {
+  background: var(--noir); color: #D6DAD7; padding: clamp(28px, 5vw, 56px);
+  display: grid; grid-template-columns: 1fr; gap: 20px 56px;
+}
+@media (min-width: 860px) { .dico { grid-template-columns: auto 1fr; align-items: start; } }
+.dico .word { font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 800; color: #fff; line-height: 1; }
+.dico .word sup { color: var(--jaune); font-size: .5em; vertical-align: super; }
+.dico .pron { display: block; font-size: 1.0625rem; font-weight: 400; color: var(--jaune); margin-top: 12px; letter-spacing: .02em; }
+.dico .def { font-size: 1.1875rem; max-width: 54ch; }
+.dico .def p + p { margin-top: 1em; }
+.dico .def .label { font-weight: 700; color: var(--jaune); }
+.dico .def em { color: #fff; font-style: normal; font-weight: 600; }
+
+/* La team */
+.lsq-team { padding: clamp(64px, 10vw, 112px) 0 0; }
+.team-grid { display: grid; grid-template-columns: 1fr; gap: 40px; margin-top: 40px; align-items: start; }
+@media (min-width: 860px) { .team-grid { grid-template-columns: 6fr 5fr; gap: 64px; } }
+.team-grid img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.members { border-top: 2px solid var(--noir); }
+.members li { border-bottom: 1px solid var(--gris-clair); }
+.members a {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 12px 0; text-decoration: none; color: var(--noir); font-weight: 600;
+  transition: background-color .2s, padding .2s;
+}
+.members a span { font-weight: 400; color: var(--gris); font-size: 1rem; }
+.members a:hover { background: var(--jaune); padding-left: 10px; padding-right: 10px; }
+.members a:hover span { color: var(--noir); }
+.team-cta { margin-top: 28px; }
+
+@media (prefers-reduced-motion: reduce) { .members a { transition: none; } }
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://www.lookseego.com/" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="https://www.lookseego.com/">Accueil</a></li>
+        <li><a href="./" aria-current="page">LookSeeQuoi?</a></li>
+        <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+        <li><a href="../les-zikos/">Les Zikos</a></li>
+        <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+        <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+        <li><a href="../../">Festivals</a></li>
+        <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="https://www.lookseego.com/">Accueil</a></li>
+          <li><a href="./" aria-current="page">LookSeeQuoi?</a></li>
+          <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+          <li><a href="../les-zikos/">Les Zikos</a></li>
+          <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+          <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+          <li><a href="../../">Festivals</a></li>
+          <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<main id="contenu" class="on-light">
+
+  <section class="lsq-hero">
+    <picture>
+      <source media="(max-width: 700px)" srcset="../assets/groupe/chaussettes-mobile.jpg">
+      <img src="../assets/groupe/chaussettes.jpg" alt="Les jambes des dix musiciens alignés, jeans, baskets blanches et chaussettes de toutes les couleurs, avec leurs instruments posés au sol" width="2000" height="983">
+    </picture>
+    <div class="over">
+      <div class="wrap">
+        <h1>LookSeeQuoi?</h1>
+        <p class="tagline">Quand ils arrivent en ville, personne ne change de trottoir, et c'est le feu sur les boulevards.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="lsq-intro" aria-label="Présentation">
+    <div class="wrap">
+      <p class="statement">LookSeeGo est un street band survolté qui atteint <span class="marker">10'000 sur l'échelle du groove</span>. Personne aux abris&nbsp;!</p>
+      <div class="cols">
+        <p>Véritable appel à la fête, LookSeeGo provoque des <strong>cortèges endiablés</strong> et des foules joyeuses au son d'un répertoire éclectique qui ne laisse aucun répit&nbsp;: street band à l'américaine, ska, reggae, chanson française boostée de 0 à 100, rock, hip-hop et nos propres compos… Cette tectonique des plaques d'influences et de cultures à la sauce LookSeeGo secoue les scènes et les pavés depuis <strong>plus de 10 ans</strong>.</p>
+        <p>Généreux de leur talent et de leur énergie, les dix membres de LookSeeGo ne se contentent pas de jouer, chanter et transporter le public&nbsp;: ils l'incitent à devenir une <strong>partie intégrante</strong> de l'expérience LookSeeGo, faisant de chaque performance un moment immersif qu'il n'oubliera pas de sitôt.</p>
+      </div>
+    </div>
+  </section>
+
+  <figure class="lsq-photo wrap">
+    <img src="../assets/groupe/vue-du-dessus.jpg" alt="Les dix musiciens vus du dessus en train de jouer, le sousaphone blanc au logo LookSeeGo au centre" width="1800" height="1200" loading="lazy">
+  </figure>
+
+  <section class="lsq-name" aria-labelledby="lsq-nom">
+    <div class="wrap">
+      <h2 id="lsq-nom" class="sr-only">D'où vient le nom</h2>
+      <div class="dico">
+        <p class="word">LookSeeGo<sup>*</sup><span class="pron">/lʊk siː ɡəʊ/ · interj. · Valais</span></p>
+        <div class="def">
+          <p><span class="label">*</span> LookSeeGo is the English translation of <em>«&nbsp;Regarde voir aller&nbsp;»</em>, a famous expression from Valais, used by the natives to express their astonishment when seeing an unexpected situation.</p>
+          <p><span class="label">Synonym:</span> <em>«&nbsp;Holy f*ck.&nbsp;»</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="lsq-team" aria-labelledby="lsq-team">
+    <div class="wrap">
+      <h2 id="lsq-team">Les musiciens</h2>
+      <div class="team-grid">
+        <img src="../assets/groupe/verriere.jpg" alt="Les dix musiciens assis et debout devant une grande verrière, instruments à la main" width="1600" height="1066" loading="lazy">
+        <div>
+          <ul class="members">
+            <li><a href="../les-zikos/#jean-didier">Jean-Didier Bellon <span>Trompette</span></a></li>
+            <li><a href="../les-zikos/#yorick">Yorick Biselx <span>Trompette</span></a></li>
+            <li><a href="../les-zikos/#bertrand">Bertrand Trincherini <span>Trompette</span></a></li>
+            <li><a href="../les-zikos/#nadia">Nadia Schopfer <span>Saxophone baryton</span></a></li>
+            <li><a href="../les-zikos/#noemie">Noémie Turrian <span>Saxophone ténor</span></a></li>
+            <li><a href="../les-zikos/#victor">Victor Mariétan <span>Trombone</span></a></li>
+            <li><a href="../les-zikos/#mathieu">Mathieu Schopfer <span>Trombone</span></a></li>
+            <li><a href="../les-zikos/#joseph">Joseph Fosserat <span>Sousaphone</span></a></li>
+            <li><a href="../les-zikos/#kilian">Kilian Copt <span>Percussions</span></a></li>
+            <li><a href="../les-zikos/#olivier">Olivier Cordonier <span>Percussions</span></a></li>
+          </ul>
+          <p class="team-cta"><a class="btn btn-main" href="../les-zikos/">Entrez dans l'intimité de la team</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-yellow" style="margin-top: clamp(64px, 10vw, 112px);" aria-labelledby="cta">
+    <div class="wrap">
+      <h2 id="cta">Une secousse chez vous&nbsp;?</h2>
+      <p class="lead">Formules, tarifs et fiche technique pour les organisateurs.</p>
+      <p style="margin-top: 2rem;"><a class="btn btn-main" href="../../">Booker la LookSeeTeam</a></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:production@lookseego.com">production@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
