@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* ---------- Page agenda ---------- */
 .ag-hero { padding: clamp(48px, 8vw, 96px) 0 0; }
@@ -65,6 +66,26 @@
   .past .pl { grid-column: 2; }
   .upcoming li { grid-template-columns: 76px 1fr; gap: 14px; }
 }
+
+/* Carte des lieux */
+.map-wrap { margin-top: 32px; position: relative; }
+#carte { height: clamp(420px, 60vh, 620px); background: var(--gris-clair); border: 3px solid var(--noir); }
+.map-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: .9688rem; color: var(--gris); }
+.map-legend span { display: inline-flex; align-items: center; gap: 8px; }
+.map-legend i { width: 14px; height: 14px; border-radius: 50%; display: inline-block; }
+.map-legend .p { background: var(--noir); border: 2px solid var(--jaune); }
+.map-legend .u { background: var(--jaune); border: 2px solid var(--noir); }
+.leaflet-container { font-family: "Fira Sans", sans-serif; }
+.leaflet-popup-content-wrapper { border-radius: 0; border: 2px solid var(--noir); box-shadow: none; }
+.leaflet-popup-content { margin: 14px 16px; font-size: .9375rem; line-height: 1.45; min-width: 200px; }
+.pop h3 { font-size: 1.125rem; text-transform: uppercase; margin: 0 0 2px; }
+.pop .c { font-weight: 700; color: var(--noir); margin: 0 0 8px; }
+.pop ul { max-height: 180px; overflow: auto; margin: 0; padding: 0; list-style: none; }
+.pop li { padding: 3px 0; border-top: 1px solid var(--gris-clair); }
+.pop li b { font-variant-numeric: tabular-nums; margin-right: 6px; }
+.pop li.u b { background: var(--jaune); padding: 0 4px; }
+.map-hint { position: absolute; left: 12px; bottom: 12px; z-index: 500; background: rgba(0,0,0,.8); color: #fff; font-size: .875rem; padding: 6px 10px; pointer-events: none; transition: opacity .3s; }
+.map-hint.off { opacity: 0; }
 .empty { margin-top: 28px; font-size: 1.125rem; }
 .empty a { font-weight: 700; color: var(--noir); }
 </style>
@@ -132,6 +153,17 @@
     </div>
   </section>
 
+  <section class="block" aria-labelledby="t-carte">
+    <div class="wrap">
+      <div class="block-head"><h2 id="t-carte">La carte des secousses</h2><p id="carte-resume">Tous les lieux où on a joué</p></div>
+      <div class="map-wrap">
+        <div id="carte" role="region" aria-label="Carte des lieux où LookSeeGo a joué"></div>
+        <p class="map-hint" id="carte-aide">Cliquez sur la carte pour zoomer avec la molette</p>
+      </div>
+      <p class="map-legend"><span><i class="p"></i>Déjà secoué (plus le point est gros, plus on y a joué)</span><span><i class="u"></i>Bientôt</span></p>
+    </div>
+  </section>
+
   <section class="block" aria-labelledby="t-coeurs">
     <div class="wrap">
       <div class="block-head"><h2 id="t-coeurs">À jamais dans nos cœurs…</h2></div>
@@ -163,6 +195,7 @@
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* Agenda : lit dates.txt, trie, et range tout seul les dates passées */
 (function () {
@@ -236,9 +269,73 @@
     }).join("");
   }
 
-  fetch("dates.txt", { cache: "no-cache" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
-    .then(function (t) { render(parse(t)); })
+  function parsePlaces(txt) {
+    var idx = {};
+    txt.split(/\r?\n/).forEach(function (l) {
+      l = l.trim(); if (!l || l.charAt(0) === "#") return;
+      var c = l.split(";").map(function (x) { return x.trim(); });
+      var p = { name: c[0], lat: parseFloat(c[1]), lon: parseFloat(c[2]) };
+      if (isNaN(p.lat) || isNaN(p.lon)) return;
+      [c[0]].concat((c[3] || "").split("|")).forEach(function (a) { a = a.trim(); if (a) idx[a.toLowerCase()] = p; });
+    });
+    return idx;
+  }
+  function placeKey(pl) { return pl.replace(/\/[A-Z]{2}\b.*$/, "").trim().toLowerCase(); }
+
+  function drawMap(list, places) {
+    if (!window.L) return;
+    var groups = {};
+    list.forEach(function (e) {
+      if (/annulé/i.test(e.ev)) return;
+      var p = places[placeKey(e.pl)]; if (!p) return;
+      (groups[p.name] = groups[p.name] || { p: p, items: [] }).items.push(e);
+    });
+    var map = L.map("carte", { scrollWheelZoom: false, zoomControl: true });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 18, subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    var bounds = [], nPlaces = 0, nPlayed = 0;
+    Object.keys(groups).sort(function (a, b) { return groups[b].items.length - groups[a].items.length; }) // gros points dessous, petits dessus
+      .forEach(function (k) {
+      var g = groups[k];
+      var past = g.items.filter(function (e) { return (e.end || e.start) < today; });
+      var up = g.items.filter(function (e) { return (e.end || e.start) >= today; });
+      nPlaces++; nPlayed += past.length;
+      var r = 5 + 2.5 * Math.sqrt(Math.max(past.length, 1));
+      var m = L.circleMarker([g.p.lat, g.p.lon], {
+        radius: r, weight: 2.5,
+        color: past.length ? "#FFCC00" : "#000", fillColor: past.length ? "#000" : "#FFCC00", fillOpacity: 0.92
+      }).addTo(map);
+      if (up.length && past.length) {   // lieu déjà joué ET date à venir : anneau jaune autour
+        L.circleMarker([g.p.lat, g.p.lon], { radius: r + 5, weight: 3, color: "#FFCC00", fill: false, interactive: false }).addTo(map);
+      }
+      var rows = g.items.slice().sort(function (a, b) { return a.start < b.start ? 1 : -1; }).map(function (e) {
+        var u = (e.end || e.start) >= today;
+        return "<li" + (u ? ' class="u"' : "") + "><b>" + shortDate(e) + "." + e.start.slice(0, 4) + "</b>" + esc(e.ev || "Concert") + "</li>";
+      }).join("");
+      var count = past.length ? past.length + (past.length > 1 ? " secousses" : " secousse") : "";
+      if (up.length) count += (count ? " · " : "") + up.length + " à venir";
+      m.bindPopup('<div class="pop"><h3>' + esc(g.p.name) + '</h3><p class="c">' + count + "</p><ul>" + rows + "</ul></div>");
+      m.bindTooltip(esc(g.p.name), { direction: "top", offset: [0, -r] });
+      bounds.push([g.p.lat, g.p.lon]);
+    });
+    if (bounds.length) map.fitBounds(bounds, { padding: [30, 30] });
+    document.getElementById("carte-resume").textContent = nPlaces + " lieux, " + nPlayed + " secousses depuis 2016";
+    var hint = document.getElementById("carte-aide");
+    map.once("click", function () { map.scrollWheelZoom.enable(); hint.classList.add("off"); });
+    map.on("popupopen", function () { map.scrollWheelZoom.enable(); hint.classList.add("off"); });
+  }
+
+  Promise.all([
+    fetch("dates.txt", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }),
+    fetch("lieux.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
+  ])
+    .then(function (t) {
+      var list = parse(t[0]);
+      render(list);
+      try { drawMap(list, parsePlaces(t[1])); } catch (err) { document.getElementById("carte").style.display = "none"; }
+    })
     .catch(function () {
       document.getElementById("a-venir").innerHTML = '<p class="empty">L\'agenda n\'a pas pu se charger. Réessayez dans un instant ou consultez <a href="dates.txt">la liste brute des dates</a>.</p>';
     });

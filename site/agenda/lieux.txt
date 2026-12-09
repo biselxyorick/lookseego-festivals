@@ -1,0 +1,102 @@
+# ============================================================
+#  LIEUX DE LA CARTE : une ligne par lieu
+#
+#  Format :  nom ; latitude ; longitude ; autres écritures (séparées par |)
+#
+#  La carte relie chaque date de dates.txt à un lieu de cette liste,
+#  en ignorant le canton (« Sion/VS » devient « Sion »).
+#  Un lieu absent d'ici n'apparaît simplement pas sur la carte.
+# ============================================================
+Aigle ; 46.3180 ; 6.9700 ;
+Aubonne ; 46.4950 ; 6.3920 ;
+St-Oyens ; 46.4990 ; 6.3050 ; Aubonne - St-Oyens
+Ayent ; 46.2825 ; 7.4103 ;
+Bienne ; 47.1368 ; 7.2468 ; Biel
+Bière ; 46.5370 ; 6.3340 ;
+Bovernier ; 46.0790 ; 7.0860 ;
+Brent ; 46.4593 ; 6.9032 ;
+Brigue ; 46.3160 ; 7.9880 ; Brig
+Broc ; 46.6050 ; 7.0980 ;
+Bruson ; 46.0660 ; 7.2180 ;
+Bulle ; 46.6190 ; 7.0570 ;
+Chalais ; 46.2670 ; 7.5090 ;
+Champex-Lac ; 46.0290 ; 7.1170 ;
+Champéry ; 46.1770 ; 6.8710 ;
+Chapelle (FR) ; 46.7701 ; 6.8520 ; Chapelle
+Chardonne ; 46.4768 ; 6.8268 ; Chardonnes
+Charmey ; 46.6190 ; 7.1650 ;
+Chernex ; 46.4440 ; 6.9340 ;
+Cheseaux ; 46.5850 ; 6.5970 ;
+Chippis ; 46.2800 ; 7.5400 ;
+Col du Grand-St-Bernard ; 45.8690 ; 7.1700 ;
+Collombey ; 46.2700 ; 6.9470 ;
+Muraz ; 46.2830 ; 6.9330 ;
+Coppet ; 46.3150 ; 6.1920 ;
+Crans-Montana ; 46.3100 ; 7.4800 ; Crans
+Crebelley ; 46.3661 ; 6.9026 ;
+Crissier ; 46.5560 ; 6.5750 ;
+Delémont ; 47.3650 ; 7.3430 ;
+Dorénaz ; 46.1480 ; 7.0460 ;
+Fully ; 46.1390 ; 7.1130 ;
+Gimel ; 46.5090 ; 6.3080 ;
+Gland ; 46.4210 ; 6.2700 ;
+Granges (Sierre) ; 46.2600 ; 7.4640 ; Granges
+Gryon ; 46.2730 ; 7.0600 ;
+Isérables ; 46.1630 ; 7.2450 ;
+Juriens ; 46.6885 ; 6.4457 ;
+Verbier ; 46.0960 ; 7.2280 ; La Chaux (Verbier)
+La Tsoumaz ; 46.1440 ; 7.2330 ;
+La Tour-de-Peilz ; 46.4530 ; 6.8580 ; La-Tour-de-Peilz
+Le Bouveret ; 46.3850 ; 6.8560 ;
+Les Diablerets ; 46.3500 ; 7.1590 ;
+Martigny ; 46.1000 ; 7.0720 ; Martigny / Le Châble | Martigny-Bourg
+Massongex ; 46.2430 ; 6.9890 ;
+Mont-sur-Rolle ; 46.4730 ; 6.3350 ;
+Monthey ; 46.2550 ; 6.9540 ; Monthey - Théâtre du Crochetan
+Montreux ; 46.4330 ; 6.9100 ;
+Morges ; 46.5110 ; 6.4990 ;
+Morgins ; 46.2380 ; 6.8570 ;
+Mézières (VD) ; 46.5915 ; 6.7658 ; Mézières
+Nax ; 46.2280 ; 7.4260 ;
+Nendaz ; 46.1880 ; 7.3050 ;
+Siviez ; 46.1280 ; 7.3160 ; Nendaz / Siviez
+Orsières ; 46.0290 ; 7.1460 ;
+Reppaz ; 46.0400 ; 7.1430 ;
+Lausanne-Ouchy ; 46.5060 ; 6.6270 ; Ouchy
+Payerne ; 46.8210 ; 6.9380 ;
+Perroy ; 46.4670 ; 6.3620 ;
+Porrentruy ; 47.4160 ; 7.0750 ;
+Prilly ; 46.5360 ; 6.6030 ;
+Pully ; 46.5100 ; 6.6620 ;
+Riaz ; 46.6420 ; 7.0630 ;
+Rolle ; 46.4590 ; 6.3380 ;
+Romainmôtier ; 46.6940 ; 6.4620 ;
+Romont ; 46.6940 ; 6.9180 ;
+Saillon ; 46.1720 ; 7.1870 ;
+St-Maurice ; 46.2160 ; 7.0030 ; Saint-Maurice
+Saxon ; 46.1480 ; 7.1750 ;
+Semsales ; 46.5730 ; 6.9280 ;
+Sierre ; 46.2920 ; 7.5350 ;
+Sion ; 46.2330 ; 7.3600 ;
+St-Gingolph ; 46.3920 ; 6.8040 ;
+St-Léonard ; 46.2520 ; 7.4200 ;
+St-Martin (FR) ; 46.5740 ; 6.8760 ;
+St-Triphon ; 46.2930 ; 6.9810 ;
+Tartegnin ; 46.4650 ; 6.3130 ;
+Tessin (Look See Tour) ; 46.1920 ; 9.0170 ; Tessin
+Troistorrents ; 46.2300 ; 6.9170 ;
+Val-d'Illiez ; 46.2030 ; 6.8900 ; Val d'Illiez
+Vercorin ; 46.2560 ; 7.5330 ;
+Vevey ; 46.4620 ; 6.8430 ;
+Veysonnaz ; 46.1960 ; 7.3360 ;
+Villars ; 46.2990 ; 7.0550 ;
+Villeneuve ; 46.3980 ; 6.9280 ;
+Vionnaz ; 46.3110 ; 6.9000 ;
+Vissoie ; 46.2160 ; 7.5840 ;
+Vouvry ; 46.3370 ; 6.8900 ;
+Zinal ; 46.1350 ; 7.6270 ;
+Nyon ; 46.3830 ; 6.2390 ;
+Noville ; 46.3820 ; 6.9000 ;
+Prangins ; 46.3950 ; 6.2500 ;
+Bourg-St-Pierre ; 45.9490 ; 7.2080 ;
+Tavel (Montreux) ; 46.4430 ; 6.9150 ;
