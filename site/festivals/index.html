@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LookSeeGo Street Band · Pour les festivals</title>
+<meta name="description" content="LookSeeGo, street band de dix musiciens basé en Valais. Déambulation acoustique ou concert sonorisé pour votre festival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+/* ===== LookSeeGo · landing festivals =====
+   Codes repris de lookseego.com : Fira Sans, titres en capitales grasses,
+   noir + jaune #FFCC00, fond blanc cassé #FCFEFC, texte #434745, boutons noirs à angles droits.
+   Tout est préfixé #lsg pour ne pas toucher au reste du site. */
+#lsg {
+  --noir: #000;
+  --noir-doux: #161817;
+  --jaune: #FFCC00;
+  --fond: #FCFEFC;
+  --texte: #434745;
+  --gris-clair: #E7E9E8;
+  --gris: #8A8F8C;
+  --max: 1120px;
+
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Fira Sans", sans-serif;
+  font-weight: 400;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+#lsg *, #lsg *::before, #lsg *::after { box-sizing: border-box; }
+#lsg h1, #lsg h2, #lsg h3, #lsg p, #lsg ul, #lsg dl, #lsg dd, #lsg figure { margin: 0; padding: 0; }
+#lsg ul { list-style: none; }
+#lsg a { color: inherit; }
+#lsg a:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
+#lsg .on-light a:focus-visible, #lsg.on-light a:focus-visible { outline-color: var(--noir); }
+#lsg .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
+
+/* Titres façon site : capitales grasses, noir */
+#lsg h1, #lsg h2 {
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--noir);
+  line-height: 1.02;
+  letter-spacing: 0.005em;
+}
+#lsg h2 { font-size: clamp(2rem, 4.4vw, 3.375rem); max-width: 20ch; }
+#lsg h3 { font-weight: 700; color: var(--noir); font-size: 1.125rem; }
+#lsg .lead { font-size: 1.25rem; font-weight: 300; max-width: 56ch; margin-top: 1.1rem; }
+
+/* Boutons : noirs, angles droits, survol jaune comme la navigation du site */
+#lsg .btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.0625rem;
+  padding: 15px 26px;
+  border: 2px solid var(--noir);
+  transition: color .2s, background-color .2s;
+}
+#lsg .btn-main { background: var(--noir); color: #fff; }
+#lsg .btn-main:hover { color: var(--jaune); }
+#lsg .btn-ghost { background: transparent; color: var(--noir); }
+#lsg .btn-ghost:hover { background: var(--noir); color: var(--jaune); }
+
+
+/* ---------- Hero ---------- */
+#lsg .hero { padding: clamp(40px, 7vw, 88px) 0 clamp(40px, 6vw, 72px); }
+#lsg .hero-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+@media (min-width: 820px) { #lsg .hero-grid { grid-template-columns: minmax(200px, 300px) 1fr; gap: clamp(40px, 6vw, 80px); } }
+#lsg .logo-svg { display: block; width: 100%; max-width: 280px; height: auto; color: var(--noir); fill: currentColor; }
+@media (max-width: 819px) { #lsg .logo-svg { max-width: 170px; } }
+#lsg .hero h1 { font-size: clamp(2.25rem, 5.6vw, 4.5rem); max-width: 14ch; }
+#lsg .hero h1 .scale {
+  /* trait jaune sous la mesure, comme un surligneur */
+  background: linear-gradient(transparent 62%, var(--jaune) 62%, var(--jaune) 92%, transparent 92%);
+}
+#lsg .hero .lead { color: var(--texte); }
+#lsg .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 2rem; }
+
+/* ---------- Sismogramme (bande noire) ---------- */
+#lsg .seismo { background: var(--noir); color: #fff; padding-top: clamp(20px, 3vw, 32px); }
+#lsg .seismo svg { display: block; width: 100%; height: clamp(150px, 24vw, 280px); }
+#lsg .seismo .grid line { stroke: #2A2D2B; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#lsg .seismo .trace { fill: none; stroke: var(--jaune); stroke-width: 2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#lsg .seismo .ghost { fill: none; stroke: #fff; stroke-width: 1; opacity: .35; vector-effect: non-scaling-stroke; }
+#lsg .seismo.draw .trace, #lsg .seismo.draw .ghost {
+  stroke-dasharray: var(--len); stroke-dashoffset: var(--len);
+  animation: lsg-draw 2.6s cubic-bezier(.45,.05,.25,1) .3s forwards;
+}
+#lsg .seismo.draw .ghost { animation-delay: .55s; }
+@keyframes lsg-draw { to { stroke-dashoffset: 0; } }
+#lsg .readout {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px;
+  border-top: 1px solid #2A2D2B;
+  padding: 14px 0 22px;
+  font-size: 1rem; color: #B9BDBA;
+}
+#lsg .readout b { color: var(--jaune); font-weight: 600; }
+
+/* ---------- Sections ---------- */
+#lsg section.block { padding: clamp(64px, 10vw, 112px) 0 0; }
+
+#lsg .pitch { display: grid; grid-template-columns: 1fr; gap: 40px; }
+@media (min-width: 860px) { #lsg .pitch { grid-template-columns: 5fr 6fr; gap: 64px; align-items: start; } }
+#lsg .facts { border-top: 2px solid var(--noir); }
+#lsg .facts li { padding: 18px 0; border-bottom: 1px solid var(--gris-clair); display: grid; grid-template-columns: 10rem 1fr; gap: 16px; }
+@media (max-width: 520px) { #lsg .facts li { grid-template-columns: 1fr; gap: 4px; } }
+
+/* Teaser */
+#lsg .video { margin-top: 32px; aspect-ratio: 16 / 9; background: var(--noir); border: 2px solid var(--noir); }
+#lsg .video iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+/* Répertoire */
+#lsg .rep { margin-top: 40px; max-width: 900px; }
+#lsg .rep h3 { margin-bottom: 14px; }
+#lsg .songs { display: flex; flex-wrap: wrap; gap: 8px; }
+#lsg .songs li { background: var(--gris-clair); padding: 6px 12px; font-size: 1rem; line-height: 1.35; color: var(--noir-doux); }
+#lsg .songs li.own { background: var(--jaune); color: var(--noir); font-weight: 700; display: flex; align-items: center; }
+#lsg .songs small { color: #6A6F6C; font-size: .8125rem; display: block; }
+
+/* Formules : bande noire, prix en jaune */
+#lsg .offers-band { background: var(--noir); color: #D6DAD7; margin-top: clamp(64px, 10vw, 112px); padding: clamp(56px, 8vw, 96px) 0; }
+#lsg .offers-band h2, #lsg .offers-band h3 { color: #fff; }
+#lsg .offers { display: grid; grid-template-columns: 1fr; gap: 20px; margin-top: 40px; }
+@media (min-width: 760px) { #lsg .offers { grid-template-columns: 1fr 1fr; } }
+#lsg .offer { border: 1px solid #333836; padding: clamp(24px, 3.5vw, 36px); }
+#lsg .offer h3 { font-size: 1.625rem; font-weight: 800; text-transform: uppercase; }
+#lsg .offer > p { margin-top: 4px; color: #A9AEAB; }
+#lsg .offer dl { margin-top: 22px; }
+#lsg .offer .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid #333836; }
+#lsg .offer dt { font-weight: 400; color: #fff; }
+#lsg .offer dd { font-weight: 800; font-size: 1.375rem; color: var(--jaune); white-space: nowrap; font-variant-numeric: tabular-nums; }
+#lsg .offer dd span { font-weight: 400; font-size: .875rem; color: #A9AEAB; margin-right: 4px; }
+#lsg .offer .note { font-size: .9375rem; color: #A9AEAB; margin-top: 14px; }
+#lsg .terms { margin-top: 24px; font-size: 1rem; color: #A9AEAB; }
+#lsg .terms li { padding-left: 1.1em; position: relative; margin-top: 4px; }
+#lsg .terms li::before { content: ""; position: absolute; left: 0; top: .72em; width: .5em; height: 2px; background: var(--jaune); }
+
+/* Fiche technique */
+#lsg .tech { margin-top: 40px; display: grid; grid-template-columns: 1fr; border-top: 2px solid var(--noir); }
+@media (min-width: 760px) { #lsg .tech { grid-template-columns: 1fr 1fr; column-gap: 64px; } }
+#lsg .tech div { padding: 18px 0; border-bottom: 1px solid var(--gris-clair); }
+#lsg .tech dt { font-weight: 700; color: var(--noir); }
+#lsg .tech dd { margin-top: 2px; }
+#lsg .text-link {
+  color: var(--noir); font-weight: 600; text-decoration: none;
+  border-bottom: 3px solid var(--jaune); padding-bottom: 1px;
+}
+#lsg .text-link:hover { background: var(--jaune); }
+#lsg .rider { margin-top: 28px; }
+
+/* Le groupe */
+#lsg .band { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px 40px; }
+#lsg .band h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; padding-bottom: 6px; border-bottom: 3px solid var(--jaune); display: inline-block; }
+#lsg .band li { color: var(--noir-doux); }
+#lsg .band li small { color: var(--gris); font-size: .875rem; }
+
+/* Contact : bande jaune */
+#lsg .contact { background: var(--jaune); color: var(--noir); margin-top: clamp(80px, 12vw, 128px); padding: clamp(64px, 10vw, 112px) 0; }
+#lsg .contact .lead { color: var(--noir); font-weight: 400; }
+#lsg .contact .mail {
+  display: inline-block; margin-top: 1.5rem;
+  font-weight: 800; font-size: clamp(1.5rem, 5.2vw, 3.5rem); line-height: 1.05;
+  color: var(--noir); text-decoration: none; overflow-wrap: anywhere;
+  border-bottom: 4px solid var(--noir); padding-bottom: 4px;
+}
+#lsg .contact .mail:hover { color: #fff; background: var(--noir); border-color: var(--noir); }
+#lsg .contact a:focus-visible { outline-color: var(--noir); }
+#lsg .social { margin-top: 2rem; }
+#lsg .social a { font-weight: 700; text-underline-offset: 4px; }
+#lsg footer { background: var(--noir); color: #B9BDBA; padding: 22px 0; font-size: .9375rem; }
+#lsg .foot { display: flex; align-items: center; gap: 16px; }
+#lsg .foot-logo { width: 40px; height: 45px; flex: none; color: #fff; fill: currentColor; }
+
+@media (prefers-reduced-motion: reduce) {
+  
+  #lsg .seismo.draw .trace, #lsg .seismo.draw .ghost { animation: none; stroke-dashoffset: 0; }
+  #lsg .btn { transition: none; }
+}
+</style>
+</head>
+<body id="haut">
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://www.lookseego.com/" aria-label="LookSeeGo, accueil">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo</span>
+    </a>
+    <nav class="nav nav-desktop" aria-label="Navigation principale">
+      <ul>
+        <li><a href="https://www.lookseego.com/">Accueil</a></li>
+        <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+        <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+        <li><a href="../les-zikos/">Les Zikos</a></li>
+        <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+        <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+        <li><a href="./" aria-current="page">Festivals</a></li>
+        <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+      </ul>
+    </nav>
+    <details class="nav-toggle">
+      <summary>Menu</summary>
+      <nav class="nav" aria-label="Navigation principale (mobile)">
+        <ul>
+          <li><a href="https://www.lookseego.com/">Accueil</a></li>
+          <li><a href="../lookseequoi/">LookSeeQuoi?</a></li>
+          <li><a href="https://www.lookseego.com/les-sons/">Les Sons</a></li>
+          <li><a href="../les-zikos/">Les Zikos</a></li>
+          <li><a href="https://www.lookseego.com/l-agenda/">L'agenda</a></li>
+          <li><a href="https://www.lookseego.com/en-images/">En images</a></li>
+          <li><a href="./" aria-current="page">Festivals</a></li>
+          <li><a href="https://www.lookseego.com/contact-book/">Contact</a></li>
+        </ul>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<div class="telex" aria-hidden="true">
+  <div class="telex-track">
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+    <span>ALERTE -STOP- GROOVE SISMIQUE EN COURS -STOP- LOOKSEEGO ÉPICENTRE DU TREMBLEMENT -STOP- MAYDAY MAYDAY -STOP- FOULE INCONTRÔLABLE -STOP- CAN'T STOP DANCING -STOP-</span>
+  </div>
+</div>
+
+<div class="lsg" id="lsg">
+
+
+  <header class="hero">
+    <div class="wrap hero-grid">
+      <figure class="logo">
+        <svg class="logo-svg" viewBox="0 0 251.6 279.8" role="img" aria-label="Logo LookSeeGo Streetband"><use href="../assets/logo.svg#logo"/></svg>
+      </figure>
+      <div>
+        <h1>Street band mesuré à <span class="scale">10'000 sur l'échelle du groove</span></h1>
+        <p class="lead">Dix musiciens, des cuivres, deux percussions et un sousaphone. Pour votre festival, on joue en déambulation au milieu du public ou sur scène, en acoustique ou sonorisé.</p>
+        <div class="actions">
+          <a class="btn btn-main" href="mailto:production@lookseego.com?subject=Demande%20de%20date%20pour%20un%20festival">Demander une date</a>
+          <a class="btn btn-ghost" href="#lsg-formules">Voir les formules et tarifs</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="seismo" id="lsg-seismo">
+    <svg viewBox="0 0 1200 240" preserveAspectRatio="none" role="img" aria-label="Sismogramme : une ligne calme qui explose en une secousse géante au passage du groupe, puis retombe lentement">
+      <g class="grid">
+        <line x1="0" y1="60" x2="1200" y2="60"/>
+        <line x1="0" y1="120" x2="1200" y2="120"/>
+        <line x1="0" y1="180" x2="1200" y2="180"/>
+      </g>
+      <path class="ghost" d=""/>
+      <path class="trace" d=""/>
+    </svg>
+    <div class="wrap">
+      <p class="readout">
+        <span>Épicentre : <b>votre festival</b></span>
+        <span>Abris : <b>inutiles</b></span>
+        <span>Répliques : <b>jusqu'à 6 sets</b></span>
+      </p>
+    </div>
+  </div>
+
+  <main>
+    <section class="block" aria-labelledby="lsg-pitch">
+      <div class="wrap pitch">
+        <div>
+          <h2 id="lsg-pitch">Quand on arrive en ville, personne ne change de trottoir</h2>
+          <p class="lead">LookSeeGo transforme un passage de foule en cortège et une scène en piste de danse. Il y a du chant, des gags visuels, des impros, et le public finit toujours par faire partie du spectacle. Les dix musiciens tournent ensemble depuis plus de 10 ans.</p>
+        </div>
+        <ul class="facts">
+          <li><h3>En déambulation</h3><p>Entièrement acoustique. On part du public et on l'emmène où vous voulez sur le site.</p></li>
+          <li><h3>Sur scène</h3><p>Sets sonorisés de 45 à 90 minutes, avec notre propre ingénieur son.</p></li>
+          <li><h3>Le répertoire</h3><p>Street band à l'américaine, ska, reggae, funk, rock, hip-hop, chanson française et nos propres compositions.</p></li>
+          <li><h3>Le public</h3><p>Tout âge. Ça marche aussi bien à 15 h devant les familles qu'à minuit devant la scène.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="lsg-teaser">
+      <div class="wrap">
+        <h2 id="lsg-teaser">Le groupe en action</h2>
+        <p class="lead">Le teaser 2024, pour juger sur pièce.</p>
+        <div class="video">
+          <iframe src="https://www.youtube-nocookie.com/embed/WP6VZhGppPw?rel=0" title="Look See Go Streetband, teaser 2024"
+                  loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="lsg-rep">
+      <div class="wrap">
+        <h2 id="lsg-rep">Ce qu'on joue</h2>
+        <p class="lead">Des reprises boostées de 0 à 100, arrangées par le groupe, et nos propres compositions. Extrait du répertoire actuel.</p>
+        <div class="rep">
+            <ul class="songs">
+              <li>Beat It<small>Michael Jackson</small></li>
+              <li>Panic Station<small>Muse</small></li>
+              <li>Get Lucky<small>Daft Punk</small></li>
+              <li>Pink Yesterday<small>Too Many Zooz</small></li>
+              <li>Bad Guy<small>Billie Eilish</small></li>
+              <li>Axel F<small>Harold Faltermeyer</small></li>
+              <li>Let Me Entertain You<small>Robbie Williams</small></li>
+              <li>Bella Ciao<small>trad.</small></li>
+              <li>Sous le soleil de Bodega<small>Les Négresses Vertes</small></li>
+              <li>Dans les yeux d'Émilie<small>Joe Dassin</small></li>
+              <li>Les Compères<small>Vladimir Cosma</small></li>
+              <li>The Chicken<small>Pee Wee Ellis</small></li>
+              <li>Golden Days<small>Fanfare Ciocărlia</small></li>
+              <li>Brooklyn<small>Youngblood Brass Band</small></li>
+              <li>Havana<small>Camila Cabello</small></li>
+              <li class="own">Et nos propres compositions</li>
+            </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="offers-band" id="lsg-formules" aria-labelledby="lsg-form">
+      <div class="wrap">
+        <h2 id="lsg-form">Formules et tarifs</h2>
+        <p class="lead">Prix par prestation, en francs suisses. Tout se discute selon votre programme et vos besoins.</p>
+
+        <div class="offers">
+          <article class="offer">
+            <h3>Acoustique</h3>
+            <p>Déambulation ou plateau sans sono.</p>
+            <dl>
+              <div class="row"><dt>3 sets de 30 min</dt><dd><span>CHF</span>1'600</dd></div>
+              <div class="row"><dt>2 sets de 45 min</dt><dd><span>CHF</span>1'600</dd></div>
+              <div class="row"><dt>6 sets de 30 min</dt><dd><span>CHF</span>3'000</dd></div>
+            </dl>
+            <p class="note">Au minimum 30 minutes de pause entre deux sets.</p>
+          </article>
+
+          <article class="offer">
+            <h3>Sonorisé</h3>
+            <p>Concert sur scène avec notre ingénieur son.</p>
+            <dl>
+              <div class="row"><dt>2 sets de 45 min</dt><dd><span>CHF</span>2'000</dd></div>
+              <div class="row"><dt>1 set de 90 min</dt><dd><span>CHF</span>2'000</dd></div>
+            </dl>
+            <p class="note">Tarifs incluant la venue de notre ingénieur son.</p>
+          </article>
+        </div>
+
+        <ul class="terms">
+          <li>Frais de transport hors zone Valais et Riviera : CHF 300.</li>
+          <li>Backline à la charge de l'organisateur.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="lsg-tech">
+      <div class="wrap">
+        <h2 id="lsg-tech">Pour votre équipe technique</h2>
+        <p class="lead">L'essentiel du rider en une minute.</p>
+        <dl class="tech">
+          <div><dt>Équipe</dt><dd>10 musiciens et 1 ingénieur son, soit 11 personnes à accueillir.</dd></div>
+          <div><dt>Scène</dt><dd>Idéalement 10 × 8 m, au minimum 8 × 6 m. Plancher noir et plat.</dd></div>
+          <div><dt>Régie</dt><dd>Au centre de la salle, jamais en cabine. Console numérique type Yamaha QL1 ou Behringer X32.</dd></div>
+          <div><dt>Retours et micros</dt><dd>Au minimum 3 retours identiques. 10 micros HF type DPA 4099, un par musicien.</dd></div>
+          <div><dt>Lumière</dt><dd>Quelques PC de face. Pour le reste, carte blanche à votre éclairagiste.</dd></div>
+          <div><dt>Arrivée</dt><dd>Bus 10 places (6 × 2,2 × 2,8 m max.). Parking gratuit à proximité ou au moins une place de déchargement sûre.</dd></div>
+        </dl>
+        <p class="rider">
+          <!-- Quand le PDF du rider est en ligne, remplacez le href par son adresse. -->
+          <a class="text-link" href="mailto:production@lookseego.com?subject=Rider%20complet%20LookSeeGo">Recevoir le rider complet par mail</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="lsg-band">
+      <div class="wrap">
+        <h2 id="lsg-band">La LookSeeTeam</h2>
+        <div class="band">
+          <div><h3>Trompettes</h3><ul><li>Bertrand Trincherini</li><li>Yorick Biselx</li><li>Jean-Didier Bellon</li></ul></div>
+          <div><h3>Saxophones</h3><ul><li>Noémie Turrian <small>ténor</small></li><li>Nadia Schopfer <small>baryton</small></li></ul></div>
+          <div><h3>Trombones</h3><ul><li>Victor Mariétan</li><li>Mathieu Schopfer</li></ul></div>
+          <div><h3>Sousaphone</h3><ul><li>Joseph Fosserat</li></ul></div>
+          <div><h3>Percussions</h3><ul><li>Olivier Cordonier</li><li>Kilian Copt</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" aria-labelledby="lsg-contact">
+      <div class="wrap">
+        <h2 id="lsg-contact">Booker la LookSeeTeam</h2>
+        <p class="lead">Un seul mail pour le devis, l'agenda et le rider complet.</p>
+        <a class="mail" href="mailto:production@lookseego.com?subject=Demande%20de%20date%20pour%20un%20festival">production@lookseego.com</a>
+        <p class="social">Les dernières secousses en images : <a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a> et <a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></p>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<script>
+(function () {
+  var box = document.getElementById('lsg-seismo');
+  if (!box) return;
+  var svg = box.querySelector('svg');
+  // Générateur pseudo-aléatoire fixe : le tracé est le même à chaque visite
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+
+  function build(offset, scale) {
+    var W = 1200, mid = 120, step = 3, d = 'M0 ' + mid;
+    for (var x = step; x <= W; x += step) {
+      var t = x / W;
+      // bruit de fond + petites secousses + secousse principale vers 58 % + répliques qui s'éteignent
+      var calm = 3;
+      var quake = t > 0.5 ? 108 * Math.exp(-Math.pow((t - 0.58) / 0.045, 2)) : 0;
+      var tail = t > 0.58 ? 52 * Math.exp(-(t - 0.58) * 6) : 0;
+      var pre = 14 * Math.exp(-Math.pow((t - 0.22) / 0.02, 2)) + 9 * Math.exp(-Math.pow((t - 0.36) / 0.015, 2));
+      var amp = (calm + quake + tail + pre) * scale;
+      var y = mid + (rnd() * 2 - 1) * amp * (0.55 + 0.45 * Math.sin(x * 0.9 + offset));
+      y = Math.max(4, Math.min(236, y));
+      d += ' L' + x + ' ' + y.toFixed(1);
+    }
+    return d;
+  }
+
+  var ghost = svg.querySelector('.ghost');
+  var trace = svg.querySelector('.trace');
+  ghost.setAttribute('d', build(1.7, 0.7));
+  trace.setAttribute('d', build(0, 1));
+
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && trace.getTotalLength) {
+    // marge x3 : le trait est mis à l'échelle à l'écran, la longueur SVG ne suffit pas toujours
+    [trace, ghost].forEach(function (p) { p.style.setProperty('--len', Math.ceil(p.getTotalLength() * 3)); });
+    box.classList.add('draw');
+  }
+})();
+</script>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-brand">
+      <svg viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="../assets/logo.svg#logo"/></svg>
+      <span>LookSeeGo Street Band, fanfare de rue basée en Valais.</span>
+    </div>
+    <ul>
+      <li><a href="mailto:production@lookseego.com">production@lookseego.com</a></li>
+      <li><a href="https://www.instagram.com/lookseego/" rel="noopener" target="_blank">Instagram</a></li>
+      <li><a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a></li>
+    </ul>
+  </div>
+</footer>
+</body>
+</html>
