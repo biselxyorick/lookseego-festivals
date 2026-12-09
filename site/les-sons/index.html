@@ -15,11 +15,11 @@
 .so-hero { padding: clamp(48px, 8vw, 96px) 0 clamp(48px, 7vw, 80px); }
 .so-hero h1 { font-size: clamp(3rem, 10vw, 8rem); }
 .so-hero .lead { max-width: 46ch; }
-.so-intro { display: grid; grid-template-columns: minmax(0, 46ch) auto; gap: clamp(20px, 5vw, 72px); align-items: center; }
+.so-intro { display: grid; grid-template-columns: minmax(0, 46ch) auto; justify-content: start; gap: clamp(16px, 3vw, 40px); align-items: end; }
 .berry { margin: 0; text-align: center; }
-.berry img { display: block; width: clamp(96px, 11vw, 150px); height: auto; margin: 0 auto; transform: rotate(-10deg); filter: drop-shadow(0 14px 10px rgba(0,0,0,.18)); }
+.berry img { display: block; width: clamp(30px, 3vw, 40px); height: auto; margin: 0 auto; transform: rotate(-10deg); filter: drop-shadow(0 4px 3px rgba(0,0,0,.18)); }
 .berry figcaption { margin-top: 8px; font-size: .8125rem; font-style: italic; color: var(--gris); }
-@media (max-width: 640px) { .so-intro { grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .berry img { width: 76px; } .berry figcaption { font-size: .75rem; } }
+@media (max-width: 640px) { .so-intro { grid-template-columns: 1fr auto; gap: 12px; align-items: end; } .berry img { width: 28px; } .berry figcaption { font-size: .75rem; } }
 .so-dark { background: var(--noir-doux); color: #fff; padding: clamp(56px, 8vw, 104px) 0; }
 .so-block + .so-block { margin-top: clamp(64px, 9vw, 112px); }
 .so-head { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 16px clamp(24px, 5vw, 64px); align-items: end; margin-bottom: clamp(24px, 3.5vw, 40px); }
@@ -48,8 +48,8 @@
         <li><a href="../les-zikos/">Les Zikos</a></li>
         <li><a href="../agenda/">L'agenda</a></li>
         <li><a href="../en-images/">En images</a></li>
-        <li><a href="../festivals/">Festivals</a></li>
         <li><a href="../contact/">Contact</a></li>
+        <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
       </ul>
     </nav>
     <details class="nav-toggle">
@@ -62,8 +62,8 @@
           <li><a href="../les-zikos/">Les Zikos</a></li>
           <li><a href="../agenda/">L'agenda</a></li>
           <li><a href="../en-images/">En images</a></li>
-          <li><a href="../festivals/">Festivals</a></li>
           <li><a href="../contact/">Contact</a></li>
+          <li><a class="nav-pro" href="../festivals/">Espace pro</a></li>
         </ul>
       </nav>
     </details>
@@ -85,7 +85,7 @@
       <div class="so-intro">
         <p class="lead">La LookSeeTeam mélange tellement de genres qu'avec l'aperçu ci-dessous, c'est un peu comme si vous goûtiez une seule myrtille dans un buffet de mariage. Ça donne un aperçu, mais on a hâte d'aller taper dans le reste.</p>
         <figure class="berry">
-          <img src="../assets/myrtille.png" alt="Une myrtille, seule" width="142" height="148">
+          <img src="../assets/myrtille.png" alt="Une myrtille, seule" width="40" height="42">
           <figcaption>Fig. 1&nbsp;: l'aperçu</figcaption>
         </figure>
       </div>

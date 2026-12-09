@@ -55,6 +55,13 @@ h3 { font-weight: 800; color: var(--noir); }
 .nav a:hover { color: var(--jaune); }
 .nav a[aria-current="page"] { color: var(--jaune); border-bottom-color: var(--jaune); }
 .nav-toggle { display: none; }
+/* Lien « Espace pro » : pour les organisateurs, mis à part en jaune */
+.nav ul { align-items: center; }
+.nav a.nav-pro { background: var(--jaune); color: var(--noir); font-weight: 700; padding: 6px 12px; border-bottom: 0; }
+.nav a.nav-pro:hover { background: #fff; color: var(--noir); }
+.nav a.nav-pro[aria-current="page"] { background: #fff; color: var(--noir); }
+@media (max-width: 900px) { .nav-toggle .nav li:last-child { margin-top: 8px; } .nav-toggle .nav ul { align-items: flex-start; } }
+
 @media (max-width: 900px) {
   .nav-toggle { display: block; position: relative; }
   .nav-toggle summary { list-style: none; cursor: pointer; font-weight: 700; border: 2px solid #fff; padding: 6px 14px; }
