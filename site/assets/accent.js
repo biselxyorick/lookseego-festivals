@@ -1,4 +1,4 @@
-/* LookSeeGo · couleur d'accent au choix (version ordinateur)
+/* LookSeeGo · couleur d'accent au choix (ordinateur : pastille à droite d'« Espace pro » ; mobile : en bas du menu)
    Comme nos t-shirts : noir, avec le logo d'une couleur différente pour chacun.
    La couleur choisie remplace var(--jaune) sur tout le site et reste en mémoire
    dans le navigateur (localStorage, clé "lsg-accent"). Rien n'est envoyé ailleurs.
@@ -33,18 +33,42 @@
   function stored() { try { return localStorage.getItem(KEY) || "jaune"; } catch (e) { return "jaune"; } }
 
   var ul = document.querySelector(".nav-desktop ul");
-  var btn, panel, label, swatches = [];
+  var ulMob = document.querySelector(".nav-toggle .nav ul");
+  var btn, panel, labels = [], swatches = [];
 
   function sync() {
-    if (!btn) return;
     var k = current();
-    btn.setAttribute("aria-label", "Couleur du site : " + nameOf(k));
-    label.textContent = nameOf(k);
+    if (btn) btn.setAttribute("aria-label", "Couleur du site : " + nameOf(k));
+    labels.forEach(function (l) { l.textContent = nameOf(k); });
     swatches.forEach(function (s) { s.setAttribute("aria-pressed", s.getAttribute("data-k") === k ? "true" : "false"); });
   }
+  // Une rangée de 6 pastilles (utilisée dans le panneau ordinateur et dans le menu mobile)
+  function makeRow(row) {
+    var mine = [];
+    COLORS.forEach(function (c) {
+      var s = document.createElement("button");
+      s.type = "button";
+      s.className = "accent-sw";
+      s.setAttribute("data-k", c[0]);
+      s.setAttribute("aria-label", c[1]);
+      s.title = c[1];
+      s.style.setProperty("--c", c[2]);
+      s.addEventListener("click", function () { apply(c[0], true); });
+      row.appendChild(s);
+      mine.push(s); swatches.push(s);
+    });
+    row.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      var i = mine.indexOf(document.activeElement); if (i < 0) return;
+      i = (i + (e.key === "ArrowRight" ? 1 : mine.length - 1)) % mine.length;
+      mine[i].focus(); e.preventDefault();
+    });
+  }
+  var INTRO = '<p class="accent-s">Comme nos t-shirts : du noir, et un logo de la couleur de ton choix.</p>';
   function open() { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); var on = panel.querySelector('[aria-pressed="true"]'); if (on) on.focus(); }
   function close(focusBtn) { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); if (focusBtn) btn.focus(); }
 
+  // Ordinateur : une pastille à droite d'« Espace pro » qui ouvre un petit panneau
   if (ul) {
     var li = document.createElement("li");
     li.className = "accent-li";
@@ -58,38 +82,29 @@
     panel.className = "accent-panel";
     panel.id = "accent-panel";
     panel.hidden = true;
-    panel.innerHTML = '<p class="accent-t" id="accent-t">Ta couleur</p>' +
-      '<p class="accent-s">Comme nos t-shirts : du noir, et un logo de la couleur de ton choix.</p>' +
+    panel.innerHTML = '<p class="accent-t" id="accent-t">Ta couleur</p>' + INTRO +
       '<div class="accent-row" role="group" aria-labelledby="accent-t"></div>' +
       '<p class="accent-n" aria-live="polite"></p>';
-    var row = panel.querySelector(".accent-row");
-    label = panel.querySelector(".accent-n");
-    COLORS.forEach(function (c) {
-      var s = document.createElement("button");
-      s.type = "button";
-      s.className = "accent-sw";
-      s.setAttribute("data-k", c[0]);
-      s.setAttribute("aria-label", c[1]);
-      s.title = c[1];
-      s.style.setProperty("--c", c[2]);
-      s.addEventListener("click", function () { apply(c[0], true); });
-      row.appendChild(s);
-      swatches.push(s);
-    });
+    makeRow(panel.querySelector(".accent-row"));
+    labels.push(panel.querySelector(".accent-n"));
     btn.addEventListener("click", function () { if (panel.hidden) open(); else close(false); });
-    panel.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") { close(true); return; }
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-        var i = swatches.indexOf(document.activeElement); if (i < 0) return;
-        i = (i + (e.key === "ArrowRight" ? 1 : swatches.length - 1)) % swatches.length;
-        swatches[i].focus(); e.preventDefault();
-      }
-    });
+    panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(true); });
     btn.addEventListener("keydown", function (e) { if (e.key === "Escape" && !panel.hidden) close(true); });
     document.addEventListener("click", function (e) { if (!panel.hidden && !li.contains(e.target)) close(false); });
     li.appendChild(btn);
     li.appendChild(panel);
     ul.appendChild(li);
+  }
+
+  // Mobile : les 6 pastilles directement en bas du menu
+  if (ulMob) {
+    var lm = document.createElement("li");
+    lm.className = "accent-mob";
+    lm.innerHTML = '<p class="accent-t" id="accent-t-mob">Ta couleur <span class="accent-n" aria-live="polite"></span></p>' +
+      '<div class="accent-row" role="group" aria-labelledby="accent-t-mob"></div>';
+    makeRow(lm.querySelector(".accent-row"));
+    labels.push(lm.querySelector(".accent-n"));
+    ulMob.appendChild(lm);
   }
 
   // Autre onglet ou retour arrière : on resynchronise

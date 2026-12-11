@@ -158,11 +158,6 @@
   .quake.draw path.trace { animation: none; stroke-dashoffset: 0; }
   .tiles img { transition: none; }
 }
-/* Logo à côté du nom : couleur d'accent, comme le logo sur nos t-shirts noirs */
-.hero .lockup { display: flex; align-items: center; gap: clamp(16px, 3vw, 40px); margin-top: 22px; }
-.hero .lockup h1 { margin: 0; }
-.hero-logo { flex: none; height: 2.5em; width: auto; aspect-ratio: 251.6 / 279.8; font-size: clamp(4rem, 10vw, 8.25rem); fill: var(--jaune); filter: drop-shadow(0 2px 14px rgba(0,0,0,.55)); }
-@media (max-width: 480px) { .hero-logo { height: min(160px, calc((100vw - 214px) * 1.11)); font-size: inherit; } }
 </style>
 </head>
 <body id="haut">
@@ -219,10 +214,7 @@
     <div class="wrap">
       <div>
         <p class="kicker">Street band · Valais</p>
-        <div class="lockup">
-          <h1 id="titre"><span>Look</span><span>See</span><span><span class="go">Go</span></span><span class="sr-only">, la fanfare de rue qui fait danser le Valais</span></h1>
-          <svg class="hero-logo" viewBox="0 0 251.6 279.8" aria-hidden="true" focusable="false"><use href="assets/logo.svg#logo"/></svg>
-        </div>
+        <h1 id="titre"><span>Look</span><span>See</span><span><span class="go">Go</span></span><span class="sr-only">, la fanfare de rue qui fait danser le Valais</span></h1>
         <p class="tag"><b>10 musiciennes et musiciens</b>, des cuivres, des saxos, des tambours et zéro envie de rester assis. Ça fait plus de 10 ans qu'on transforme les rues en piste de danse. Et toi, tu viens avec nous&nbsp;?</p>
         <p class="ctas">
           <a class="btn btn-jaune" href="#sons"><span class="ico" aria-hidden="true"></span>Monte le son</a>

@@ -1,7 +1,7 @@
 /* =========================================================
    LookSeeGo Street Band · feuille de style commune du site
    Codes : Fira Sans, titres en capitales grasses,
-   noir + jaune #FFCC00 (accent par défaut, au choix sur ordinateur), fond blanc cassé, texte gris foncé.
+   noir + jaune #FFCC00 (accent par défaut, au choix), fond blanc cassé, texte gris foncé.
    ========================================================= */
 
 :root {
@@ -62,7 +62,7 @@ h3 { font-weight: 800; color: var(--noir); }
 .nav a.nav-pro { background: var(--jaune); color: var(--noir); font-weight: 700; padding: 6px 12px; border-bottom: 0; }
 .nav a.nav-pro:hover { background: #fff; color: var(--noir); }
 .nav a.nav-pro[aria-current="page"] { background: #fff; color: var(--noir); }
-/* ---------- Couleur d'accent au choix (ordinateur) : comme nos t-shirts ----------
+/* ---------- Couleur d'accent au choix (ordinateur et mobile) : comme nos t-shirts ----------
    Le choix est posé sur <html data-accent="..."> par le script du <head>, puis assets/accent.js */
 html[data-accent="wasabi"] { --jaune: #C5E63A; }
 html[data-accent="persimmon"] { --jaune: #FF7A45; }
@@ -83,6 +83,11 @@ html[data-accent="lilas"] { --jaune: #C4A5FF; }
 .accent-n { font-size: .8125rem; color: #B9BDBB; margin-top: 8px; min-height: 1.2em; }
 .accent-btn:focus-visible, .accent-sw:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-width: 1040px) { .nav-desktop ul { gap: 4px 16px; } }
+/* Mobile : rangée de pastilles en bas du menu déroulant */
+.nav-toggle .nav li.accent-mob.accent-mob { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--trait-sombre); align-self: stretch; }
+.nav-toggle .nav li:has(> .nav-pro) { margin-top: 8px; }
+.accent-mob .accent-t .accent-n { margin-left: 6px; text-transform: none; letter-spacing: 0; font-weight: 400; color: #B9BDBB; }
+.accent-mob .accent-row { margin-top: 10px; }
 @media (max-width: 900px) { .nav-toggle .nav li:last-child { margin-top: 8px; } .nav-toggle .nav ul { align-items: flex-start; } }
 
 @media (max-width: 900px) {
