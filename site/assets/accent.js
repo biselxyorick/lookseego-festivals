@@ -4,13 +4,16 @@
    dans le navigateur (localStorage, clé "lsg-accent"). Rien n'est envoyé ailleurs.
    Le script court dans le <head> de chaque page applique la couleur avant l'affichage. */
 (function () {
+  // [clé, surnom affiché, teinte (pour les lecteurs d'écran), couleur]
+  // Chaque couleur porte le surnom d'un t-shirt du groupe.
   var COLORS = [
-    ["jaune", "Jaune", "#FFCC00"],
-    ["wasabi", "Wasabi", "#C5E63A"],
-    ["persimmon", "Persimmon", "#FF7A45"],
-    ["glacier", "Bleu glacier", "#6EC1FF"],
-    ["jade", "Jade", "#2FD39A"],
-    ["lilas", "Lilas", "#C4A5FF"]
+    ["jaune", "La Chermignonnarde", "jaune", "#FFCC00"],
+    ["wasabi", "La Jeandibulle", "vert wasabi", "#C5E63A"],
+    ["persimmon", "La Schopfer", "orange", "#FF7A45"],
+    ["glacier", "La \u00ab\u00a0Duc de Fontaine\u00a0\u00bb", "bleu glacier", "#6EC1FF"],
+    ["jade", "La Nono", "vert jade", "#2FD39A"],
+    ["lilas", "La Jofoss'", "lilas", "#C4A5FF"],
+    ["rose", "La Val d'Illienne", "rose", "#FF85C0"]
   ];
   var KEY = "lsg-accent";
   var root = document.documentElement;
@@ -20,7 +23,7 @@
     var a = root.getAttribute("data-accent");
     return known.indexOf(a) > -1 ? a : "jaune";
   }
-  function nameOf(k) { for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === k) return COLORS[i][1]; return "Jaune"; }
+  function nameOf(k) { for (var i = 0; i < COLORS.length; i++) if (COLORS[i][0] === k) return COLORS[i][1]; return COLORS[0][1]; }
 
   function apply(k, save) {
     if (known.indexOf(k) < 0) k = "jaune";
@@ -50,9 +53,9 @@
       s.type = "button";
       s.className = "accent-sw";
       s.setAttribute("data-k", c[0]);
-      s.setAttribute("aria-label", c[1]);
+      s.setAttribute("aria-label", c[1] + ", " + c[2]);
       s.title = c[1];
-      s.style.setProperty("--c", c[2]);
+      s.style.setProperty("--c", c[3]);
       s.addEventListener("click", function () { apply(c[0], true); });
       row.appendChild(s);
       mine.push(s); swatches.push(s);
@@ -100,8 +103,9 @@
   if (ulMob) {
     var lm = document.createElement("li");
     lm.className = "accent-mob";
-    lm.innerHTML = '<p class="accent-t" id="accent-t-mob">Ta couleur <span class="accent-n" aria-live="polite"></span></p>' +
-      '<div class="accent-row" role="group" aria-labelledby="accent-t-mob"></div>';
+    lm.innerHTML = '<p class="accent-t" id="accent-t-mob">Ta couleur</p>' +
+      '<div class="accent-row" role="group" aria-labelledby="accent-t-mob"></div>' +
+      '<p class="accent-n" aria-live="polite"></p>';
     makeRow(lm.querySelector(".accent-row"));
     labels.push(lm.querySelector(".accent-n"));
     ulMob.appendChild(lm);
