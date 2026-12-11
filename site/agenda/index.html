@@ -51,7 +51,7 @@
 .years summary { list-style: none; cursor: pointer; display: flex; align-items: baseline; gap: 16px; padding: 16px 0; }
 .years summary::-webkit-details-marker { display: none; }
 .years summary .y { font-size: clamp(1.75rem, 3.5vw, 2.5rem); font-weight: 800; color: var(--noir); line-height: 1; }
-.years summary .sub { color: var(--gris); font-style: italic; }
+.years summary .sub { color: var(--gris); font-style: italic; min-width: 0; overflow-wrap: anywhere; }
 .years summary .n { margin-left: auto; font-weight: 600; color: var(--noir); white-space: nowrap; }
 .years summary::after { content: "+"; font-weight: 800; font-size: 1.5rem; width: 32px; height: 32px; display: grid; place-items: center; background: var(--noir); color: var(--jaune); flex: none; }
 .years details[open] summary::after { content: "–"; }
@@ -84,7 +84,7 @@
 .counter-label { line-height: 1.1; }
 .counter-label b { display: block; font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; text-transform: uppercase; color: var(--noir); }
 .counter-label span { color: var(--gris); font-size: 1.0625rem; }
-.counter-joke { display: block; margin-top: 6px; font-size: .8125rem; font-style: italic; color: #8C918E; max-width: 26ch; }
+.counter-joke { display: block; margin-top: 6px; font-size: .8125rem; font-style: italic; color: #5F6361; max-width: 26ch; }
 .next .inf { margin-top: 4px; font-size: 1rem; }
 @media (max-width: 520px) { .reels { box-shadow: 5px 5px 0 var(--jaune); } }
 
@@ -173,7 +173,7 @@
 
   <section class="block" aria-labelledby="t-bientot">
     <div class="wrap">
-      <div class="block-head"><h2 id="t-bientot">C'est pour bientôt ?</h2></div>
+      <div class="block-head"><h2 id="t-bientot">C'est pour bientôt&nbsp;?</h2></div>
       <div id="a-venir" aria-live="polite"><p class="empty">On déroule le calendrier…</p></div>
       <noscript><p class="empty">Pour voir l'agenda, active JavaScript ou consulte <a href="dates.txt">la liste brute des dates</a>.</p></noscript>
     </div>

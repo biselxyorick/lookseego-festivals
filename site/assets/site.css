@@ -33,6 +33,8 @@ img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--jaune); outline-offset: 3px; }
 .on-light a:focus-visible { outline-color: var(--noir); }
+/* zones sombres : contour jaune pour rester visible au clavier */
+.hero a:focus-visible, .hero button:focus-visible, .sons a:focus-visible, .sons button:focus-visible, .so-dark a:focus-visible, .so-dark button:focus-visible, .direct a:focus-visible, .site-footer a:focus-visible { outline-color: var(--jaune); }
 
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 clamp(20px, 5vw, 48px); }
 .skip { position: absolute; left: -9999px; top: 0; background: var(--jaune); color: var(--noir); padding: 10px 16px; z-index: 100; font-weight: 700; }

@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact · LookSeeGo Street Band</title>
-<meta name="description" content="Vous voulez du LookSeeFun ? Contactez LookSeeGo, street band du Valais : e-mail, téléphone et demande de date.">
+<title>Contact et booking · LookSeeGo, fanfare de rue du Valais</title>
+<meta name="description" content="Envie de LookSeeFun ? Écris à LookSeeGo, fanfare de rue du Valais : e-mail, téléphone ou formulaire pour proposer une date à la LookSeeTeam.">
+<meta property="og:title" content="Écris à la LookSeeTeam · Contact LookSeeGo">
+<meta property="og:description" content="Un mot, une question, une date à proposer ? Écris à la LookSeeTeam, la fanfare de rue du Valais.">
+<meta property="og:image" content="https://www.lookseego.com/assets/shooting/groupe-hangar.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ContactPage", "@id": "https://www.lookseego.com/contact/#page", "url": "https://www.lookseego.com/contact/", "name": "Contact et booking · LookSeeGo", "description": "Contacter LookSeeGo, fanfare de rue du Valais : e-mail, téléphone et formulaire pour proposer une date.", "inLanguage": "fr-CH", "mainEntity": {"@type": "MusicGroup", "@id": "https://www.lookseego.com/#lookseego", "name": "LookSeeGo", "url": "https://www.lookseego.com/", "email": "info@lookseego.com", "telephone": ["+41797886433", "+41794500449"], "contactPoint": {"@type": "ContactPoint", "contactType": "general", "email": "info@lookseego.com", "telephone": ["+41797886433", "+41794500449"], "availableLanguage": ["fr"], "areaServed": ["Valais", "Vaud", "Suisse romande"]}, "sameAs": ["https://www.instagram.com/lookseego/", "https://www.facebook.com/LookSeeGoo"]}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -104,8 +108,8 @@
 
   <section class="ct-hero">
     <div class="wrap">
-      <span class="kicker">Vous voulez du LookSeeFun&nbsp;?</span>
-      <h1><span class="marker">Contactez-nous</span></h1>
+      <span class="kicker">Tu veux du LookSeeFun&nbsp;?</span>
+      <h1><span class="marker">Écris-nous</span></h1>
     </div>
   </section>
 
@@ -123,13 +127,13 @@
           <a href="https://www.facebook.com/LookSeeGoo" rel="noopener" target="_blank">Facebook</a>
         </div>
       </div>
-      <p class="side-note">Vous organisez un festival&nbsp;? Formules, tarifs et fiche technique sur <a href="../festivals/">la page festivals</a>.</p>
+      <p class="side-note">Tu organises un festival ou une fête&nbsp;? Formules, tarifs et fiche technique t'attendent dans <a href="../festivals/">l'Espace&nbsp;pro</a>.</p>
     </div>
 
     <div>
       <div class="form-head">
         <h2>Une date à nous proposer&nbsp;?</h2>
-        <p>Remplissez ces quelques lignes&nbsp;: votre messagerie s'ouvre avec la demande prête à envoyer.</p>
+        <p>Remplis ces quelques lignes&nbsp;: ta messagerie s'ouvre avec ta demande toute prête. Tu n'as plus qu'à l'envoyer.</p>
       </div>
       <form id="demande" novalidate>
         <div class="fields">
@@ -141,15 +145,15 @@
           <div class="field"><label for="f-heures">Horaires prévus</label><input id="f-heures" name="Horaires prévus" placeholder="Ex. 18h–20h, 2 passages"></div>
           <div class="field full"><label for="f-lieu">Lieu de la manifestation<span class="req" aria-hidden="true">*</span></label><input id="f-lieu" name="Lieu" placeholder="Ville, salle, festival…" required></div>
           <div class="field full"><label for="f-type">Type de prestation</label><input id="f-type" name="Type de prestation" placeholder="Ex. déambulation, concert fixe, festival, événement d'entreprise…"></div>
-          <div class="field full"><label for="f-msg">Votre message</label><textarea id="f-msg" name="Message" placeholder="Public attendu, durée, ambiance, questions…"></textarea></div>
+          <div class="field full"><label for="f-msg">Ton message</label><textarea id="f-msg" name="Message" placeholder="Raconte-nous tout&nbsp;: public attendu, durée, ambiance, questions…"></textarea></div>
         </div>
         <div class="form-foot">
           <button class="btn btn-main" type="submit">Préparer ma demande</button>
-          <p><span aria-hidden="true">*</span> Champs obligatoires. Rien n'est enregistré sur ce site&nbsp;: tout passe par votre messagerie.</p>
+          <p><span aria-hidden="true">*</span> Champs obligatoires. Rien n'est enregistré sur ce site&nbsp;: tout passe par ta messagerie.</p>
         </div>
         <div class="sent" id="envoye" hidden tabindex="-1">
-          <b>Votre messagerie devrait s'ouvrir.</b>
-          Il ne reste qu'à cliquer sur Envoyer. Rien ne s'est ouvert&nbsp;? Copiez la demande et collez-la dans un e-mail à info@lookseego.com.
+          <b>Ta messagerie devrait s'ouvrir.</b>
+          Il ne te reste qu'à cliquer sur Envoyer. Rien ne s'est ouvert&nbsp;? Copie la demande et colle-la dans un e-mail à info@lookseego.com.
           <br><button class="btn btn-main" type="button" id="copier">Copier la demande</button>
         </div>
       </form>
@@ -192,14 +196,14 @@
       "Type de prestation : " + (v("f-type") || "-")
     ];
     if (v("f-msg")) lignes.push("", v("f-msg"));
-    texte = "Bonjour LookSeeGo,\n\n" + lignes.join("\n") + "\n";
+    texte = "Salut la LookSeeTeam,\n\nVoici ma demande de date\u00a0:\n\n" + lignes.join("\n") + "\n\nÀ bientôt\u00a0!\n" + v("f-prenom") + "\n";
     var sujet = "Demande de date – " + frDate(v("f-date")) + " – " + v("f-lieu");
     window.location.href = "mailto:info@lookseego.com?subject=" + encodeURIComponent(sujet) + "&body=" + encodeURIComponent(texte);
     box.hidden = false; box.focus();
   });
   document.getElementById("copier").addEventListener("click", function () {
     var b = this;
-    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { b.textContent = "Copié !"; });
+    if (navigator.clipboard) navigator.clipboard.writeText(texte).then(function () { b.textContent = "Copié\u00a0!"; });
   });
 })();
 </script>
