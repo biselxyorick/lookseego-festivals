@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>L'agenda · LookSeeGo Street Band</title>
-<meta name="description" content="Les prochaines dates de LookSeeGo, street band du Valais, et toutes les secousses passées depuis 2016.">
+<title>Agenda et concerts · LookSeeGo, fanfare de rue du Valais</title>
+<meta name="description" content="Où joue LookSeeGo ? Les prochains concerts de la fanfare de rue valaisanne, la carte de nos lieux en Valais, Vaud et ailleurs, et nos archives depuis 2016.">
+<meta property="og:title" content="L'agenda de LookSeeGo · Où on joue ?">
+<meta property="og:description" content="Prochaines dates, carte des concerts et archives depuis 2016. Ne rate aucune secousse de la LookSeeTeam !">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
@@ -82,6 +84,8 @@
 .counter-label { line-height: 1.1; }
 .counter-label b { display: block; font-size: clamp(1.5rem, 3.6vw, 2.5rem); font-weight: 800; text-transform: uppercase; color: var(--noir); }
 .counter-label span { color: var(--gris); font-size: 1.0625rem; }
+.counter-joke { display: block; margin-top: 6px; font-size: .8125rem; font-style: italic; color: #8C918E; max-width: 26ch; }
+.next .inf { margin-top: 4px; font-size: 1rem; }
 @media (max-width: 520px) { .reels { box-shadow: 5px 5px 0 var(--jaune); } }
 
 /* Carte des lieux */
@@ -158,11 +162,11 @@
 
   <section class="ag-hero">
     <div class="wrap">
-      <h1><span class="marker">L'agenda</span></h1>
-      <p class="lead">Où et quand la prochaine secousse va frapper. Les dates passées rejoignent toutes seules nos souvenirs, plus bas.</p>
+      <h1><span class="marker">L'agenda</span><span class="sr-only"> des concerts de LookSeeGo</span></h1>
+      <p class="lead">Toutes nos prochaines dates, pour que tu ne rates aucune secousse. Une fois passés, les concerts filent tout seuls aux archives, plus bas. Avec un petit pincement au cœur.</p>
       <div class="counter" id="compteur" hidden>
         <div class="reels" id="reels" role="img" aria-label=""></div>
-        <p class="counter-label"><b>concerts</b><span id="compteur-depuis">depuis 2016</span></p>
+        <p class="counter-label"><b>concerts</b><span id="compteur-depuis">depuis 2016</span><small class="counter-joke">Et les rouleaux ne sont pas près de s'arrêter.</small></p>
       </div>
     </div>
   </section>
@@ -170,25 +174,25 @@
   <section class="block" aria-labelledby="t-bientot">
     <div class="wrap">
       <div class="block-head"><h2 id="t-bientot">C'est pour bientôt ?</h2></div>
-      <div id="a-venir" aria-live="polite"><p class="empty">Chargement des dates…</p></div>
-      <noscript><p class="empty">Pour voir l'agenda, activez JavaScript ou consultez <a href="dates.txt">la liste des dates</a>.</p></noscript>
+      <div id="a-venir" aria-live="polite"><p class="empty">On déroule le calendrier…</p></div>
+      <noscript><p class="empty">Pour voir l'agenda, active JavaScript ou consulte <a href="dates.txt">la liste brute des dates</a>.</p></noscript>
     </div>
   </section>
 
   <section class="block" aria-labelledby="t-carte">
     <div class="wrap">
-      <div class="block-head"><h2 id="t-carte">La carte des concerts</h2><p id="carte-resume">Tous les lieux où on a joué</p></div>
+      <div class="block-head"><h2 id="t-carte">La carte des concerts</h2><p id="carte-resume">Tous les lieux où la LookSeeTeam a déjà fait du bruit</p></div>
       <div class="map-wrap">
         <div id="carte" role="region" aria-label="Carte des lieux où LookSeeGo a joué"></div>
-        <p class="map-hint" id="carte-aide">Cliquez sur la carte pour zoomer avec la molette</p>
+        <p class="map-hint" id="carte-aide">Clique sur la carte, puis zoome avec la molette</p>
       </div>
-      <p class="map-legend"><span><i class="p"></i>Déjà secoué (plus le point est gros, plus on y a joué)</span><span><i class="u"></i>Bientôt</span></p>
+      <p class="map-legend"><span><i class="p"></i>Déjà secoué (plus le point est gros, plus on y est passé souvent)</span><span><i class="u"></i>Bientôt secoué</span></p>
     </div>
   </section>
 
   <section class="block" aria-labelledby="t-coeurs">
     <div class="wrap">
-      <div class="block-head"><h2 id="t-coeurs">À jamais dans nos cœurs…</h2></div>
+      <div class="block-head"><h2 id="t-coeurs">À jamais dans nos cœurs…</h2><p>Toutes nos secousses depuis 2016, rangées par année. Clique sur une année pour la déplier.</p></div>
       <div class="years" id="archives"></div>
       <a class="to-top" href="#haut"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l-7 7h4.5v9h5v-9H19z"/></svg><span class="sr-only">Remonter en haut de la page</span></a>
     </div>
@@ -196,9 +200,9 @@
 
   <section class="band-yellow" style="margin-top: clamp(64px, 10vw, 112px);" aria-labelledby="cta">
     <div class="wrap">
-      <h2 id="cta">Votre date dans cet agenda ?</h2>
-      <p class="lead">Formules, tarifs et fiche technique pour les organisateurs.</p>
-      <p style="margin-top: 2rem;"><a class="btn btn-main" href="../festivals/">Booker la LookSeeTeam</a></p>
+      <h2 id="cta">Ta date dans cet agenda&nbsp;?</h2>
+      <p class="lead">Festival, fête de village, marché, mariage ou événement privé&nbsp;: écris-nous, on sort le calendrier et on trouve une date ensemble. Formules, tarifs et fiche technique t'attendent dans l'Espace pro.</p>
+      <p style="margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 12px;"><a class="btn btn-main" href="../contact/">Booke la LookSeeTeam</a><a class="btn btn-ghost" href="../festivals/">Voir l'Espace pro</a></p>
     </div>
   </section>
 </main>
@@ -221,7 +225,7 @@
 <script>
 /* Agenda : lit dates.txt, trie, et range tout seul les dates passées */
 (function () {
-  var YEAR_SUB = { 2020: "Une belle année de m...", 2019: "Two thousand nineteen", 2018: "Deux mille dix-huit", 2017: "Zweitusigsiebetza", 2016: "après J.-C." };
+  var YEAR_SUB = { 2026: "L'année des 10 ans (et du Look See Tour)", 2025: "L'année de l'EP « Street »", 2024: "L'année du teaser", 2023: "Toujours debout", 2022: "Record de dates, record de sueur", 2021: "On ressort les cuivres", 2020: "Une belle année de m...", 2019: "Two thousand nineteen", 2018: "Deux mille dix-huit", 2017: "Zweitusigsiebetza", 2016: "après J.-C." };
   var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   var today = new Intl.DateTimeFormat("fr-CA", { timeZone: "Europe/Zurich" }).format(new Date()); // AAAA-MM-JJ
 
@@ -231,7 +235,7 @@
       .filter(function (l) { return l && l.charAt(0) !== "#"; })
       .map(function (l) {
         var c = l.split(";").map(function (x) { return x.trim(); });
-        return { start: c[0], end: c[1] || "", ev: c[2] || "", pl: c[3] || "", url: c[4] || "" };
+        return { start: c[0], end: c[1] || "", ev: c[2] || "", pl: c[3] || "", url: c[4] || "", info: c[5] || "" };
       })
       .filter(function (e) { return /^\d{4}-\d{2}-\d{2}$/.test(e.start); });
   }
@@ -260,12 +264,12 @@
 
     var upBox = document.getElementById("a-venir");
     if (!up.length) {
-      upBox.innerHTML = '<p class="empty">Pas de nouvelle date annoncée pour l\'instant. Envie d\'une secousse chez vous ? <a href="mailto:info@lookseego.com">info@lookseego.com</a></p>';
+      upBox.innerHTML = '<p class="empty">Pas de nouvelle date annoncée pour l\'instant. Le calme avant la secousse&nbsp;? Si tu veux qu\'on vienne chez toi, écris-nous&nbsp;: <a href="mailto:info@lookseego.com">info@lookseego.com</a></p>';
     } else {
       var n = up[0], rest = up.slice(1);
       var html = '<div class="next"><p class="tag">' + (isToday(n) ? "C'est aujourd'hui !" : "Prochaine secousse") + "</p>" +
         '<p class="d"><b>' + bigDay(n) + "</b><span>" + month(n) + "</span></p>" +
-        '<div><p class="ev">' + title(n) + '</p><p class="pl">' + esc(n.pl) + "</p></div></div>";
+        '<div><p class="ev">' + title(n) + '</p><p class="pl">' + esc(n.pl) + "</p>" + (n.info ? '<p class="inf">' + esc(n.info) + "</p>" : "") + "</div></div>";
       if (rest.length) {
         html += '<ul class="upcoming">' + rest.map(function (e) {
           return '<li><p class="d"><b>' + bigDay(e) + "</b><span>" + month(e) + '</span></p><div><p class="ev">' + title(e) +
@@ -384,6 +388,40 @@
     map.on("popupopen", function () { map.scrollWheelZoom.enable(); hint.classList.add("off"); });
   }
 
+
+  /* Données structurées (Google) : un MusicEvent par date à venir */
+  function zurichOffset(iso) {
+    var y = +iso.slice(0, 4);
+    function lastSunday(m) { var d = new Date(Date.UTC(y, m + 1, 0)); return d.getUTCDate() - d.getUTCDay(); }
+    var md = +iso.slice(5, 7) * 100 + +iso.slice(8, 10);
+    return (md >= 300 + lastSunday(2) && md < 1000 + lastSunday(9)) ? "+02:00" : "+01:00";
+  }
+  function jsonLd(list, places) {
+    var events = list.filter(function (e) { return (e.end || e.start) >= today; }).map(function (e) {
+      var parts = e.pl.split("/"), loc = parts[0].trim(), region = (parts[1] || "").trim();
+      var h = /(\d{1,2})h(\d{2})?/.exec(e.info || "");
+      var start = e.start + (h ? "T" + ("0" + h[1]).slice(-2) + ":" + (h[2] || "00") + ":00" + zurichOffset(e.start) : "");
+      var venue = (e.info || "").indexOf("·") > -1 ? e.info.split("·").slice(1).join("·").trim() : "";
+      var address = { "@type": "PostalAddress", addressCountry: "CH" };
+      if (region) { address.addressLocality = loc; address.addressRegion = region; } else address.addressRegion = loc;
+      var place = { "@type": "Place", name: venue || loc, address: address };
+      var p = places[placeKey(e.pl)];
+      if (p) place.geo = { "@type": "GeoCoordinates", latitude: p.lat, longitude: p.lon };
+      var ev = { "@context": "https://schema.org", "@type": "MusicEvent",
+        name: "LookSeeGo · " + (e.ev.replace(/\s*\(Annulé[^)]*\)/i, "") || "Concert"), startDate: start,
+        eventStatus: /annulé/i.test(e.ev) ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        location: place, url: e.url || "https://www.lookseego.com/agenda/",
+        description: e.info || "Concert de LookSeeGo, fanfare de rue du Valais.",
+        performer: { "@type": "MusicGroup", name: "LookSeeGo", sameAs: ["https://www.instagram.com/lookseego/", "https://www.facebook.com/LookSeeGoo"] } };
+      if (e.end && e.end !== e.start) ev.endDate = e.end;
+      return ev;
+    });
+    if (!events.length) return;
+    var sc = document.createElement("script"); sc.type = "application/ld+json"; sc.textContent = JSON.stringify(events);
+    document.head.appendChild(sc);
+  }
+
   Promise.all([
     fetch("dates.txt", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }),
     fetch("lieux.txt", { cache: "no-cache" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; })
@@ -393,9 +431,10 @@
       render(list);
       try { counter(list); } catch (err) {}
       try { drawMap(list, parsePlaces(t[1])); } catch (err) { document.getElementById("carte").style.display = "none"; }
+      try { jsonLd(list, parsePlaces(t[1])); } catch (err) {}
     })
     .catch(function () {
-      document.getElementById("a-venir").innerHTML = '<p class="empty">L\'agenda n\'a pas pu se charger. Réessayez dans un instant ou consultez <a href="dates.txt">la liste brute des dates</a>.</p>';
+      document.getElementById("a-venir").innerHTML = '<p class="empty">L\'agenda n\'a pas pu se charger. Réessaie dans un instant ou consulte <a href="dates.txt">la liste brute des dates</a>.</p>';
     });
 })();
 </script>
