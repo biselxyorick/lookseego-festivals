@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<script>try{var a=localStorage.getItem("lsg-accent");if(a)document.documentElement.setAttribute("data-accent",a)}catch(e){}</script>
 <link rel="stylesheet" href="../assets/site.css">
 <style>
 /* ===== LookSeeGo · landing festivals =====
@@ -17,7 +18,6 @@
 #lsg {
   --noir: #000;
   --noir-doux: #161817;
-  --jaune: #FFCC00;
   --fond: #FCFEFC;
   --texte: #434745;
   --gris-clair: #E7E9E8;
@@ -161,6 +161,22 @@
 #lsg .band li { color: var(--noir-doux); }
 #lsg .band li small { color: var(--gris); font-size: .875rem; }
 
+/* Kit logo : trois versions, chacune en plusieurs formats */
+#lsg .kit { margin-top: 40px; display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 760px) { #lsg .kit { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#lsg .kit li { border: 2px solid var(--noir); display: flex; flex-direction: column; background: #fff; }
+#lsg .kit-prev { height: 200px; display: flex; align-items: center; justify-content: center; background: var(--gris-clair); padding: 22px; }
+#lsg .kit-blanc .kit-prev { background: var(--noir); }
+#lsg .kit-prev img { height: 100%; width: auto; }
+#lsg .kit h3 { padding: 16px 18px 0; font-size: 1.125rem; text-transform: uppercase; letter-spacing: .02em; }
+#lsg .kit h3 small { display: block; margin-top: 2px; text-transform: none; letter-spacing: 0; font-weight: 400; font-size: .9375rem; color: var(--texte); }
+#lsg .kit-dl { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 18px 18px; margin-top: auto; }
+#lsg .kit-dl a { font-weight: 700; font-size: .9375rem; text-decoration: none; color: var(--noir); border: 2px solid var(--noir); padding: 6px 12px; transition: background-color .2s, color .2s; }
+#lsg .kit-dl a small { font-weight: 400; }
+#lsg .kit-dl a:hover { background: var(--noir); color: var(--jaune); }
+#lsg .kit-zip { margin-top: 28px; }
+#lsg .kit-zip small { font-weight: 400; }
+#lsg .kit-rule { margin-top: 18px; font-size: 1rem; color: var(--texte); max-width: 62ch; }
 /* Contact : bande jaune */
 #lsg .contact { background: var(--jaune); color: var(--noir); margin-top: clamp(80px, 12vw, 128px); padding: clamp(64px, 10vw, 112px) 0; }
 #lsg .contact .lead { color: var(--noir); font-weight: 400; }
@@ -377,6 +393,32 @@
       </div>
     </section>
 
+    <section class="block" id="logo" aria-labelledby="lsg-logo">
+      <div class="wrap">
+        <h2 id="lsg-logo">Le logo en kit</h2>
+        <p class="lead">Affiche, programme, réseaux sociaux ou écran géant&nbsp;: choisissez la version qui va avec votre support. Les fichiers vectoriels s'agrandissent à l'infini sans perdre une note.</p>
+        <ul class="kit">
+          <li class="kit-noir">
+            <div class="kit-prev"><img src="../assets/logo-kit/lookseego-logo-noir.svg" alt="" width="162" height="180" loading="lazy"></div>
+            <h3>Noir <small>pour fonds clairs</small></h3>
+            <p class="kit-dl"><a href="../assets/logo-kit/lookseego-logo-noir.svg" download>SVG<span class="sr-only"> noir</span></a><a href="../assets/logo-kit/lookseego-logo-noir.png" download>PNG<span class="sr-only"> noir</span> <small>2000 px</small></a><a href="../assets/logo-kit/lookseego-logo-noir.pdf" download>PDF<span class="sr-only"> noir</span> <small>imprimeur</small></a></p>
+          </li>
+          <li class="kit-blanc">
+            <div class="kit-prev"><img src="../assets/logo-kit/lookseego-logo-blanc.svg" alt="" width="162" height="180" loading="lazy"></div>
+            <h3>Blanc <small>pour fonds sombres</small></h3>
+            <p class="kit-dl"><a href="../assets/logo-kit/lookseego-logo-blanc.svg" download>SVG<span class="sr-only"> blanc</span></a><a href="../assets/logo-kit/lookseego-logo-blanc.png" download>PNG<span class="sr-only"> blanc</span> <small>2000 px</small></a><a href="../assets/logo-kit/lookseego-logo-blanc.pdf" download>PDF<span class="sr-only"> blanc</span> <small>imprimeur</small></a></p>
+          </li>
+          <li class="kit-rond">
+            <div class="kit-prev"><img src="../assets/logo-kit/lookseego-logo-rond.svg" alt="" width="180" height="180" loading="lazy"></div>
+            <h3>Rond <small>pastille noire, logo blanc</small></h3>
+            <p class="kit-dl"><a href="../assets/logo-kit/lookseego-logo-rond.svg" download>SVG<span class="sr-only"> rond</span></a><a href="../assets/logo-kit/lookseego-logo-rond.png" download>PNG<span class="sr-only"> rond</span> <small>2000 px</small></a><a href="../assets/logo-kit/lookseego-logo-rond.eps" download>EPS<span class="sr-only"> rond</span> <small>imprimeur</small></a></p>
+          </li>
+        </ul>
+        <p class="kit-zip"><a class="btn btn-main" href="../assets/logo-kit/lookseego-logo-kit.zip" download>Télécharger le kit complet <small>(ZIP, 2&nbsp;Mo)</small></a></p>
+        <p class="kit-rule">Notre logo tient à sa ligne&nbsp;: ne l'étirez pas, ne le recolorez pas sans nous demander, et laissez-lui de l'air tout autour. C'est un logo de fanfare, il a besoin de souffle.</p>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="lsg-band">
       <div class="wrap">
         <h2 id="lsg-band">La LookSeeTeam</h2>
@@ -454,5 +496,6 @@
     </ul>
   </div>
 </footer>
+<script src="../assets/accent.js" defer></script>
 </body>
 </html>

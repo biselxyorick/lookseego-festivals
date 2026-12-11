@@ -1,7 +1,7 @@
 /* =========================================================
    LookSeeGo Street Band · feuille de style commune du site
    Codes : Fira Sans, titres en capitales grasses,
-   noir + jaune #FFCC00, fond blanc cassé, texte gris foncé.
+   noir + jaune #FFCC00 (accent par défaut, au choix sur ordinateur), fond blanc cassé, texte gris foncé.
    ========================================================= */
 
 :root {
@@ -62,6 +62,27 @@ h3 { font-weight: 800; color: var(--noir); }
 .nav a.nav-pro { background: var(--jaune); color: var(--noir); font-weight: 700; padding: 6px 12px; border-bottom: 0; }
 .nav a.nav-pro:hover { background: #fff; color: var(--noir); }
 .nav a.nav-pro[aria-current="page"] { background: #fff; color: var(--noir); }
+/* ---------- Couleur d'accent au choix (ordinateur) : comme nos t-shirts ----------
+   Le choix est posé sur <html data-accent="..."> par le script du <head>, puis assets/accent.js */
+html[data-accent="wasabi"] { --jaune: #C5E63A; }
+html[data-accent="persimmon"] { --jaune: #FF7A45; }
+html[data-accent="glacier"] { --jaune: #6EC1FF; }
+html[data-accent="jade"] { --jaune: #2FD39A; }
+html[data-accent="lilas"] { --jaune: #C4A5FF; }
+.accent-li { position: relative; display: flex; }
+.accent-btn { width: 24px; height: 24px; padding: 0; border-radius: 50%; cursor: pointer; background: var(--jaune); border: 2px solid var(--noir); box-shadow: 0 0 0 2px #8C918E; transition: box-shadow .2s, transform .2s; }
+.accent-btn:hover, .accent-btn[aria-expanded="true"] { box-shadow: 0 0 0 2px #fff; transform: scale(1.08); }
+.accent-panel { position: absolute; right: -12px; top: calc(100% + 22px); width: 252px; background: var(--noir); color: #fff; border-top: 3px solid var(--jaune); padding: 14px 16px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+.accent-panel[hidden] { display: none; }
+.accent-t { font-weight: 800; text-transform: uppercase; letter-spacing: .06em; font-size: .875rem; color: var(--jaune); }
+.accent-s { font-size: .875rem; line-height: 1.45; color: #E9EBEA; margin-top: 4px; }
+.accent-row { display: flex; gap: 10px; margin-top: 12px; }
+.accent-sw { width: 28px; height: 28px; padding: 0; border-radius: 50%; cursor: pointer; background: var(--c); border: 2px solid var(--noir); box-shadow: 0 0 0 2px #434745; transition: box-shadow .15s, transform .15s; }
+.accent-sw:hover { transform: scale(1.1); }
+.accent-sw[aria-pressed="true"] { box-shadow: 0 0 0 2px #fff; }
+.accent-n { font-size: .8125rem; color: #B9BDBB; margin-top: 8px; min-height: 1.2em; }
+.accent-btn:focus-visible, .accent-sw:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+@media (max-width: 1040px) { .nav-desktop ul { gap: 4px 16px; } }
 @media (max-width: 900px) { .nav-toggle .nav li:last-child { margin-top: 8px; } .nav-toggle .nav ul { align-items: flex-start; } }
 
 @media (max-width: 900px) {
